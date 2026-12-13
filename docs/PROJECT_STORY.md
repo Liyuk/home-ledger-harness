@@ -8,7 +8,9 @@
 
 本文基于仓库内置的 **100% 合成西雅图 6 个月演示数据**（[`demo_data/`](../demo_data/README.md)，固定随机种子 `Seed = 20261213`，零个人隐私数据），完整拆解我们为什么造了 `home-ledger-harness`、它与主流开源/商业工具的本质差异、一套家庭账本如何从“盲目消费”演进到“清清爽爽省钱”，以及 AI 时代个人软件的工程品味。
 
-👉 **[在线体验 6 个月交互式 Demo（GitHub Pages）](https://liyuk.github.io/home-ledger-harness/)**
+👉 **[在线体验 6 个月交互式 Demo（GitHub Pages）](https://liyuk.github.io/home-ledger-harness/)** · 🏷️ **[`v1.0.0` 正式发布说明](https://github.com/Liyuk/home-ledger-harness/releases/tag/v1.0.0)**
+
+![14 秒交互演示：12 套皮肤切换 · 分享中心 · 30 秒买菜清单](./screenshots/demo-walkthrough.gif)
 
 ---
 
@@ -138,12 +140,16 @@ flowchart LR
 
 因为整套系统的数据底座是清晰、可审计的本地 JSON，任何新想法都只需要在 `AGENTS.md` 里加一段规约、在前端加一个小模块，就能自然长出来。以下是三个最顺滑的延伸方向：
 
-### 1. 白名单反向过滤超市海报与营销邮件（Reverse Flyer Filtering）
+### 1. 白名单反向过滤超市海报（已内置可运行 CLI）
 传统逛超市海报的逻辑是“超市推送 200 个商品，你在里面大海捞针，结果顺手买了一堆本来不需要的打折零食”。
-有了 `whitelist_prices.json` 之后，方向彻底反过来：
-- 每周把常去超市的促销海报截图或营销邮件丢进 `inbox/`；
-- AI Agent 先用你家自己的 **22-SKU 白名单过滤掉 95% 的无关噪音**；
-- 对命中的商品自动换算成真实税后 `$/lb` 或单件价，对比你家历史实测常态价，只输出一张极简清单：**哪些是 Real Deal（值得顺路囤货），哪些只是把原价拉高再打折的 Fake Sale（伪促销）**。
+有了 `whitelist_prices.json` 之后，方向彻底反过来——而且已经内置了纯 Python 3 标准库脚本 [`app/scripts/filter_flyer.py`](../app/scripts/filter_flyer.py) 与合成样例 [`demo_data/sample_weekly_flyer.txt`](../demo_data/sample_weekly_flyer.txt)：
+- **优先零操作网上抓取**：让 AI Agent 主动检索常去超市本周线上特价（Flipp、Costco Coupon Book、门店 Weekly Ad），管道直连 `python3 app/scripts/filter_flyer.py --stdin`（同样支持本地拍照上传或粘贴促销邮件）；
+- 自动用你家的核心白名单过滤掉 **70%–95% 的无关促销噪音**（内置样例实测从 25 条中过滤 18 条，过滤率 **72.0%**）；
+- 对比你家 `household_actual` 常态价，直接输出一张 Markdown 表标出 **`✅ REAL DEAL`（真打折）**、**`❌ FAKE SALE`（伪促销）** 与 **`➖ NORMAL`**。
+
+```bash
+python3 app/scripts/filter_flyer.py --demo
+```
 
 ### 2. 单引擎 + 外部私有数据解耦模式（`--data-dir` / `--out-html`）
 很多自托管工具一旦自己改了几行代码，个人数据与程序代码就混在同一个仓库里，既不敢轻易 `git push` 又难同步上游更新。`home-ledger-harness` 原生支持**单引擎 + 外部私有数据目录解耦**：
@@ -177,12 +183,21 @@ python3 app/scripts/build_site.py --data-dir /path/to/private/data --out-html /p
 3. **GitHub Actions 持续验证（[`.github/workflows/ci.yml`](../.github/workflows/ci.yml)）**：
    - 每次提交自动跑三道门禁：`npm run typecheck`（严格 TS 静态检查）→ `python3 app/scripts/core.py --demo`（164 张合成小票 `$0.00` 闭环校验）→ `build_site.py --demo` 构建与内联 JS 语法检查。
 4. **12 套独立皮肤 × 3 套布局的语义 Token 抽象（[`themes.ts`](../app/web/src/themes.ts) / [`themes.css`](../app/web/themes.css)）**：
-   - 产品层面坚持**「1 套克制专业的默认主视觉（瑞士金融极简）+ 按场景分组的低打扰皮肤库」**：日常查账默认零干扰；同时通过纯 CSS 变量（`data-theme`）与结构布局（`data-layout`: `classic` / `bento` / `editorial`）彻底解耦，提供 **12 套风格完全独立的皮肤**（含纯白无投影的 Notion 风、莫兰迪奶油轻奢、点阵纹理的 Hobonichi 手账、100% 纯黑白灰阶的墨水屏、System 7 横纹窗口的复古经典 Mac OS、液态/极光毛玻璃、新粗野波普等），并自动同步重绘 Chart.js 图表配色。
+   - 产品层面坚持**「1 套克制专业的默认主视觉（瑞士金融极简）+ 按场景分组的低打扰皮肤库」**：日常查账默认零干扰，顶栏收拢为单一的 **`🎨 外观`** 浮层（带一键 **`恢复默认`** 与 `?theme=<id>` URL 直达参数）；同时通过纯 CSS 变量（`data-theme`）与结构布局（`data-layout`: `classic` / `bento` / `editorial`）彻底解耦，提供 **12 套风格完全独立的皮肤**（含纯白无投影的 Notion 风、莫兰迪奶油轻奢、点阵纹理的 Hobonichi 手账、100% 纯黑白灰阶的墨水屏、System 7 横纹窗口的复古经典 Mac OS、液态/极光毛玻璃、新粗野波普等），并自动同步重绘 Chart.js 图表配色。
 5. **100% 本地浏览器合成的「分享中心」（[`share.ts`](../app/web/src/share.ts)）**：
    - 很多人想在小红书或博客复盘「这个月到底花在哪」，但最怕两件事：**暴露隐私（城市/店名/人名）**和**暴露真实收入/支出水平**。
-   - 右上角内置 `📤 分享中心`，直接用原生 HTML5 Canvas 在浏览器本地渲染 **5 类 2× Retina 高清战报卡**（月度总览 / 超市采购 / 旅行账单 / 固定支出结构 / 外食档位），支持 `3:4` 竖图与 `16:9` 横图、一键复制或下载 PNG，默认开启**脱敏模式**，并支持**仅显示百分比**模式（零数据上传、零外部依赖库）。
+   - 右上角内置 `📤 分享中心`（支持 `?share=1` 直达），直接用原生 HTML5 Canvas 在浏览器本地渲染 **5 类 2× Retina 高清战报卡**（月度总览 / 超市采购 / 旅行账单 / 固定支出结构 / 外食档位），支持 `3:4` 竖图与 `16:9` 横图、一键复制或下载 PNG，默认开启**脱敏模式**，并支持**仅显示百分比**模式（零数据上传、零外部依赖库）。
 6. **移动端自动表格卡片化与首列吸左（[`components.ts`](../app/web/src/components.ts) / [`styles.css`](../app/web/styles.css)）**：
    - 针对手机竖屏看 8–11 列宽表格的痛点，前端通过轻量 `MutationObserver` 自动把明细/目录型宽表转为**「单条一卡」的键值对竖排卡片**（自动隐藏 `#` 与 `小票原文` 等噪音列）；对账表与品类矩阵保留横滑并固定**首列吸左**；KPI 收紧为 **2×2 紧凑网格**，让手机端查账同样清爽。
+
+<p>
+  <img src="./screenshots/share-center.png" alt="分享中心（5 类高清账单卡 · 本地生成）" width="66%" />
+  <img src="./screenshots/mobile-view.png" alt="移动端响应式卡片视图" width="28%" />
+</p>
+
+7. **出门买菜 30 秒速查清单与跨年维度筛选（[`restock.ts`](../app/web/src/tabs/restock.ts) / [`overview.ts`](../app/web/src/tabs/overview.ts)）**：
+   - 在 `Tab 2 → 🔁 补货 · 宠物 · 质保` 顶部聚合「复购补货提醒 + 白名单常态价 + 首选门店」，支持按门店筛选、本地勾选记忆与一键复制按店分组的待买清单；
+   - 在 `Tab 1 → 📆 年份` 新增跨年筛选（`全部年份 / 2026 / 2027 ...`），保证记满一年后月度对账表依然清晰耐看。
 
 ---
 
