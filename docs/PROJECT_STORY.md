@@ -176,6 +176,13 @@ python3 app/scripts/build_site.py --data-dir /path/to/private/data --out-html /p
    - 编译产物直接由 `build_site.py` 内联进单个 `index.html`，离线双击就能看。
 3. **GitHub Actions 持续验证（[`.github/workflows/ci.yml`](../.github/workflows/ci.yml)）**：
    - 每次提交自动跑三道门禁：`npm run typecheck`（严格 TS 静态检查）→ `python3 app/scripts/core.py --demo`（164 张合成小票 `$0.00` 闭环校验）→ `build_site.py --demo` 构建与内联 JS 语法检查。
+4. **12 套独立皮肤 × 3 套布局的语义 Token 抽象（[`themes.ts`](../app/web/src/themes.ts) / [`themes.css`](../app/web/themes.css)）**：
+   - 产品层面坚持**「1 套克制专业的默认主视觉（瑞士金融极简）+ 按场景分组的低打扰皮肤库」**：日常查账默认零干扰；同时通过纯 CSS 变量（`data-theme`）与结构布局（`data-layout`: `classic` / `bento` / `editorial`）彻底解耦，提供 **12 套风格完全独立的皮肤**（含纯白无投影的 Notion 风、莫兰迪奶油轻奢、点阵纹理的 Hobonichi 手账、100% 纯黑白灰阶的墨水屏、System 7 横纹窗口的复古经典 Mac OS、液态/极光毛玻璃、新粗野波普等），并自动同步重绘 Chart.js 图表配色。
+5. **100% 本地浏览器合成的「分享中心」（[`share.ts`](../app/web/src/share.ts)）**：
+   - 很多人想在小红书或博客复盘「这个月到底花在哪」，但最怕两件事：**暴露隐私（城市/店名/人名）**和**暴露真实收入/支出水平**。
+   - 右上角内置 `📤 分享中心`，直接用原生 HTML5 Canvas 在浏览器本地渲染 **5 类 2× Retina 高清战报卡**（月度总览 / 超市采购 / 旅行账单 / 固定支出结构 / 外食档位），支持 `3:4` 竖图与 `16:9` 横图、一键复制或下载 PNG，默认开启**脱敏模式**，并支持**仅显示百分比**模式（零数据上传、零外部依赖库）。
+6. **移动端自动表格卡片化与首列吸左（[`components.ts`](../app/web/src/components.ts) / [`styles.css`](../app/web/styles.css)）**：
+   - 针对手机竖屏看 8–11 列宽表格的痛点，前端通过轻量 `MutationObserver` 自动把明细/目录型宽表转为**「单条一卡」的键值对竖排卡片**（自动隐藏 `#` 与 `小票原文` 等噪音列）；对账表与品类矩阵保留横滑并固定**首列吸左**；KPI 收紧为 **2×2 紧凑网格**，让手机端查账同样清爽。
 
 ---
 

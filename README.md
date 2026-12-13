@@ -6,6 +6,7 @@
 [![Live 6-Month Demo](https://img.shields.io/badge/Live_Demo-6--Month_Interactive_Dashboard-2563eb?style=for-the-badge)](https://liyuk.github.io/home-ledger-harness/)
 [![Zero Dependencies](https://img.shields.io/badge/Python_3-Stdlib_Only-059669?style=for-the-badge)](#quickstart)
 [![Pure TypeScript](https://img.shields.io/badge/TypeScript-Strict_Framework--Free-3178c6?style=for-the-badge)](#quickstart)
+[![Themes](https://img.shields.io/badge/Themes-12_Skins_%C3%97_3_Layouts-0d9488?style=for-the-badge)](#5--12-skin--3-layout-theme-engine)
 [![License: MIT](https://img.shields.io/badge/License-MIT-7c3aed?style=for-the-badge)](./LICENSE)
 
 👉 **[Explore the Live 6-Month Interactive Demo (100% Synthetic Data)](https://liyuk.github.io/home-ledger-harness/)**  
@@ -84,13 +85,27 @@ Bank statements cannot track grocery inflation. Receipt line items can:
 - `data/`, `inbox/`, and `outputs/` are **gitignored by default** — your personal receipts and bills never leave your machine.
 - Pure Python 3 standard library (`app/scripts/*.py`) + strict, framework-free Pure TypeScript (`app/web/src/*.ts`, zero React/Vue/Webpack bloat) + Chart.js. Zero database servers, zero pip installs, zero telemetry.
 
+### 5. 🎨 12-Skin × 3-Layout Theme Engine
+- Ships with **Swiss Fintech Light (`classic`)** as the clean, zero-distraction default, plus **11 additional independent skins** grouped across 5 real-world scenarios:
+  - **☀️ 日常清晰**: Swiss Fintech Light · Notion Minimal Doc · Light Liquid Glass
+  - **🏡 居家生活**: Morandi Clay · Hobonichi Dot-Grid (with dot-grid paper texture) · Nordic Sage & Pine
+  - **📰 报刊专注**: FT Retro Ledger (serif + double-rule rules) · E-Ink Monochrome (100% grayscale)
+  - **🌙 夜间暗黑**: Linear Dark · Dark Aurora Glass
+  - **🎨 个性出圈**: Neo-Brutalism Pop · Retro Classic Mac OS (System 7 pinstripe window frame)
+- Independently switchable across **3 structural layout modes** (`classic`, `bento`, `editorial`) with automatic Chart.js palette syncing and `localStorage` persistence — 100% token-abstracted inside `app/web/themes.css` and `app/web/src/themes.ts`.
+
+### 6. 📤 Local-First Share Center & Mobile Card-Table UI
+- **Built-in `📤 分享中心` (Share Center)**: Generates **5 publication-grade 2× Retina PNG cards** (`Monthly Overview`, `Grocery Radar`, `Trip Ledger`, `Fixed Cost Ladder`, `Dining Monitor`) locally via HTML5 Canvas — zero external CDN libraries, zero server uploads.
+- **Privacy & Ratio Controls**: Inherit or swap any of the 12 skins, export in **`3:4` (Xiaohongshu / mobile)** or **`16:9` (blog / X)**, toggle **default privacy masking** (hides city/store/payer names), or enable **percent-only mode** (hides dollar totals).
+- **Mobile-Ready Responsive UI (`<= 720px`)**: Wide record/catalog tables automatically transform into scannable **key-value cards** (hiding noisy `#` / raw-OCR columns), reconciliation/matrix tables use a **sticky first column**, KPIs collapse into a compact **2×2 grid**, and search/select controls avoid iOS Safari auto-zoom.
+
 ---
 
 ## Quickstart
 
 ### Option A: Try the 6-Month Interactive Demo Locally (10 Seconds)
 
-No setup or API keys required — the repo ships with a reproducible 6-month Seattle synthetic dataset (`2026-07` through `2026-12`, 164 receipts, 601 line items, 22 whitelist SKUs, featuring a Before vs. After optimization arc dropping regular daily spending from `$1,797/mo` to `$1,220/mo` and regular cash outflow from `$7,698/mo` to `$7,054/mo`, saving `~$644/mo` / `~$7,700/yr` — see [`demo_data/README.md`](./demo_data/README.md)):
+No setup or API keys required — the repo ships with a reproducible 6-month Seattle synthetic dataset (`2026-07` through `2026-12`, 164 receipts, 601 line items, 22 whitelist SKUs, **12 Skins × 3 Layouts**, and the **local PNG Share Center** all active out of the box — see [`demo_data/README.md`](./demo_data/README.md)):
 
 ```bash
 git clone https://github.com/Liyuk/home-ledger-harness.git
@@ -156,10 +171,19 @@ home-ledger-harness/
 │   │   ├── generate_demo_data.py    # Deterministic 6-month synthetic generator
 │   │   └── serve.sh                 # Local HTTP server with auto-reload
 │   └── web/
-│       ├── styles.css               # Dashboard styles
-│       └── src/                     # Strict TypeScript source (types, components, 7 tabs)
+│       ├── styles.css               # Base layout, Share Center modal & mobile card-table CSS
+│       ├── themes.css               # 12 independent [data-theme] skins × 3 [data-layout] modes
+│       └── src/                     # Strict TypeScript source
+│           ├── types.ts             # Domain & UI types aligned with schemas/
+│           ├── themes.ts            # 12-skin × 5-group registry & Chart.js sync
+│           ├── components.ts        # Shared helpers, tab nav & mobile table enhancer
+│           ├── share.ts             # Local 2× Retina Canvas Share Center (5 card types)
+│           └── tabs/                # 7 modular tab renderers
 ├── demo_data/                       # 100% synthetic 6-month demo dataset
-└── docs/index.html                  # Pre-built demo for GitHub Pages
+└── docs/
+    ├── index.html                   # Pre-built interactive demo for GitHub Pages
+    ├── PROJECT_STORY.md             # Deep-dive blog story & ecosystem comparison
+    └── screenshots/                 # Retina preview screenshots for README & blog
 ```
 
 ---

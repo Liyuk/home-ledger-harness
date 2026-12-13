@@ -43,7 +43,7 @@ There is **no cloud backend**, **no Plaid/bank-sync**, and **no database server*
 | `app/scripts/export_csv.py` | Exports receipts & line items to UTF-8-SIG CSVs | Yes |
 | `app/scripts/generate_demo_data.py` | Reproducible synthetic 6-month demo generator | Yes |
 | `app/scripts/serve.sh` | Local HTTP preview server with automatic live-reload | Yes |
-| `app/web/src/` | Strict TypeScript source (`types.ts`, `components.ts`, `tabs/*.ts`) + `app/web/styles.css` | Yes |
+| `app/web/src/` | Strict TypeScript source (`types.ts`, `themes.ts`, `components.ts`, `share.ts`, `tabs/*.ts`) + `app/web/styles.css` + `app/web/themes.css` | Yes |
 | `app/web/compiled/` | Compiled JS output from `tsc` (auto-built by `build_site.py`) | **NO (gitignored)** |
 | `demo_data/` | 100% synthetic 6-month dataset (`2026-07` to `2026-12`) | Yes |
 | `docs/index.html` | Pre-built interactive demo site for GitHub Pages | Yes |
