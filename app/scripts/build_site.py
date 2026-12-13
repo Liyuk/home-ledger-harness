@@ -166,9 +166,19 @@ def build_site(
     </div>
     <div class="header-controls">
       {demo_badge_html}
-      <div class="theme-controls">
-        <select id="themeSelect" class="header-select" aria-label="切换皮肤"></select>
-        <select id="layoutSelect" class="header-select" aria-label="切换布局"></select>
+      <div class="appearance-wrap" id="appearanceWrap">
+        <button type="button" class="header-action-btn" id="appearanceBtn" aria-expanded="false" aria-haspopup="true" title="切换皮肤主题与布局（默认：瑞士金融极简）">🎨 外观</button>
+        <div class="appearance-popover" id="appearancePopover" aria-hidden="true">
+          <div class="appearance-pop-head">
+            <span>外观设置</span>
+            <button type="button" class="appearance-reset-btn" id="resetThemeBtn">恢复默认</button>
+          </div>
+          <label class="appearance-label" for="themeSelect">皮肤主题（12 套 · 5 分组）</label>
+          <select id="themeSelect" class="appearance-select" aria-label="切换皮肤"></select>
+          <label class="appearance-label" for="layoutSelect">结构布局（3 模式）</label>
+          <select id="layoutSelect" class="appearance-select" aria-label="切换布局"></select>
+          <div class="appearance-hint">日常推荐默认「瑞士金融极简」，分享中心可独立切皮肤出图。</div>
+        </div>
       </div>
       <button type="button" class="header-action-btn" id="openShareCenterBtn" title="打开分享中心，本地生成高清账单卡片">📤 分享中心</button>
       <div class="hot-reload-pill" id="hotReloadPill" title="检测到 HTTP 预览模式，每 2.5 秒自动检查更新并保持当前标签页">🔄 自动热更新已开启</div>

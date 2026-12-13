@@ -1267,11 +1267,91 @@ html, body {
    8 Flagship Skins ([data-theme="..."]) × 3 Structural Layouts ([data-layout="..."])
    ========================================================================= */
 
-/* Compact header theme/layout selectors */
-.theme-controls {
+/* Compact header Appearance popover */
+.appearance-wrap {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+}
+.appearance-popover {
+  display: none;
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 268px;
+  padding: 14px 15px;
+  border-radius: calc(var(--radius) + 2px);
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.22);
+  z-index: 120;
+  text-align: left;
+  backdrop-filter: var(--surface-blur);
+  -webkit-backdrop-filter: var(--surface-blur);
+}
+.appearance-popover.open {
+  display: block;
+}
+.appearance-pop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.appearance-reset-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--primary);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.appearance-reset-btn:disabled {
+  color: var(--muted);
+  cursor: default;
+  opacity: 0.72;
+}
+.appearance-label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 8px 0 5px;
+}
+.appearance-select {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+}
+.appearance-hint {
+  margin-top: 10px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+@media (max-width: 720px) {
+  .appearance-popover {
+    left: 0;
+    right: auto;
+    width: min(290px, calc(100vw - 28px));
+  }
+  .appearance-select {
+    font-size: 16px;
+  }
 }
 .header-select {
   appearance: none;
@@ -2224,9 +2304,19 @@ h1, h2, h3 { font-family: var(--font-heading); }
     </div>
     <div class="header-controls">
       <div class="demo-pill" title="100% synthetic reproducible 6-month dataset — zero personal data">🧪 6-Month Synthetic Demo</div>
-      <div class="theme-controls">
-        <select id="themeSelect" class="header-select" aria-label="切换皮肤"></select>
-        <select id="layoutSelect" class="header-select" aria-label="切换布局"></select>
+      <div class="appearance-wrap" id="appearanceWrap">
+        <button type="button" class="header-action-btn" id="appearanceBtn" aria-expanded="false" aria-haspopup="true" title="切换皮肤主题与布局（默认：瑞士金融极简）">🎨 外观</button>
+        <div class="appearance-popover" id="appearancePopover" aria-hidden="true">
+          <div class="appearance-pop-head">
+            <span>外观设置</span>
+            <button type="button" class="appearance-reset-btn" id="resetThemeBtn">恢复默认</button>
+          </div>
+          <label class="appearance-label" for="themeSelect">皮肤主题（12 套 · 5 分组）</label>
+          <select id="themeSelect" class="appearance-select" aria-label="切换皮肤"></select>
+          <label class="appearance-label" for="layoutSelect">结构布局（3 模式）</label>
+          <select id="layoutSelect" class="appearance-select" aria-label="切换布局"></select>
+          <div class="appearance-hint">日常推荐默认「瑞士金融极简」，分享中心可独立切皮肤出图。</div>
+        </div>
       </div>
       <button type="button" class="header-action-btn" id="openShareCenterBtn" title="打开分享中心，本地生成高清账单卡片">📤 分享中心</button>
       <div class="hot-reload-pill" id="hotReloadPill" title="检测到 HTTP 预览模式，每 2.5 秒自动检查更新并保持当前标签页">🔄 自动热更新已开启</div>
@@ -3020,6 +3110,12 @@ function applyTheme(themeId, overrideLayout, skipRerender = false) {
     const layoutSelect = document.getElementById('layoutSelect');
     if (layoutSelect && layoutSelect.value !== layout)
         layoutSelect.value = layout;
+    const resetBtn = document.getElementById('resetThemeBtn');
+    if (resetBtn) {
+        const isDefault = theme.id === 'swiss' && layout === 'classic';
+        resetBtn.disabled = isDefault;
+        resetBtn.textContent = isDefault ? '当前为默认' : '恢复默认';
+    }
     syncChartDefaults(theme);
     if (!skipRerender && themeRerenderHook) {
         themeRerenderHook();
@@ -3061,6 +3157,36 @@ function initThemeControls() {
             if (val === 'classic' || val === 'bento' || val === 'editorial') {
                 applyTheme(currentThemeId, val);
             }
+        });
+    }
+    const wrap = document.getElementById('appearanceWrap');
+    const toggleBtn = document.getElementById('appearanceBtn');
+    const popover = document.getElementById('appearancePopover');
+    const resetBtn = document.getElementById('resetThemeBtn');
+    if (wrap && toggleBtn && popover) {
+        const setOpen = (open) => {
+            popover.classList.toggle('open', open);
+            popover.setAttribute('aria-hidden', open ? 'false' : 'true');
+            toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        };
+        toggleBtn.addEventListener('click', e => {
+            e.stopPropagation();
+            setOpen(!popover.classList.contains('open'));
+        });
+        document.addEventListener('click', e => {
+            if (popover.classList.contains('open') && !wrap.contains(e.target)) {
+                setOpen(false);
+            }
+        });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && popover.classList.contains('open')) {
+                setOpen(false);
+            }
+        });
+    }
+    if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+            applyTheme('swiss', 'classic');
         });
     }
 }

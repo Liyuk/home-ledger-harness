@@ -373,6 +373,12 @@ function applyTheme(themeId: string, overrideLayout?: ThemeLayoutMode, skipReren
   if (themeSelect && themeSelect.value !== theme.id) themeSelect.value = theme.id;
   const layoutSelect = document.getElementById('layoutSelect') as HTMLSelectElement | null;
   if (layoutSelect && layoutSelect.value !== layout) layoutSelect.value = layout;
+  const resetBtn = document.getElementById('resetThemeBtn') as HTMLButtonElement | null;
+  if (resetBtn) {
+    const isDefault = theme.id === 'swiss' && layout === 'classic';
+    resetBtn.disabled = isDefault;
+    resetBtn.textContent = isDefault ? '当前为默认' : '恢复默认';
+  }
 
   syncChartDefaults(theme);
 
@@ -417,6 +423,39 @@ function initThemeControls(): void {
       if (val === 'classic' || val === 'bento' || val === 'editorial') {
         applyTheme(currentThemeId, val);
       }
+    });
+  }
+
+  const wrap = document.getElementById('appearanceWrap');
+  const toggleBtn = document.getElementById('appearanceBtn');
+  const popover = document.getElementById('appearancePopover');
+  const resetBtn = document.getElementById('resetThemeBtn');
+
+  if (wrap && toggleBtn && popover) {
+    const setOpen = (open: boolean) => {
+      popover.classList.toggle('open', open);
+      popover.setAttribute('aria-hidden', open ? 'false' : 'true');
+      toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    toggleBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      setOpen(!popover.classList.contains('open'));
+    });
+    document.addEventListener('click', e => {
+      if (popover.classList.contains('open') && !wrap.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && popover.classList.contains('open')) {
+        setOpen(false);
+      }
+    });
+  }
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      applyTheme('swiss', 'classic');
     });
   }
 }

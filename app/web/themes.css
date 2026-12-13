@@ -3,11 +3,91 @@
    8 Flagship Skins ([data-theme="..."]) × 3 Structural Layouts ([data-layout="..."])
    ========================================================================= */
 
-/* Compact header theme/layout selectors */
-.theme-controls {
+/* Compact header Appearance popover */
+.appearance-wrap {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+}
+.appearance-popover {
+  display: none;
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 268px;
+  padding: 14px 15px;
+  border-radius: calc(var(--radius) + 2px);
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.22);
+  z-index: 120;
+  text-align: left;
+  backdrop-filter: var(--surface-blur);
+  -webkit-backdrop-filter: var(--surface-blur);
+}
+.appearance-popover.open {
+  display: block;
+}
+.appearance-pop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.appearance-reset-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--primary);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.appearance-reset-btn:disabled {
+  color: var(--muted);
+  cursor: default;
+  opacity: 0.72;
+}
+.appearance-label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 8px 0 5px;
+}
+.appearance-select {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+}
+.appearance-hint {
+  margin-top: 10px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+@media (max-width: 720px) {
+  .appearance-popover {
+    left: 0;
+    right: auto;
+    width: min(290px, calc(100vw - 28px));
+  }
+  .appearance-select {
+    font-size: 16px;
+  }
 }
 .header-select {
   appearance: none;
