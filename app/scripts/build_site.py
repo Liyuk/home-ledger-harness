@@ -38,9 +38,10 @@ TAB_JS_ORDER = [
 
 def _ensure_compiled_web() -> None:
     """Compile app/web/src/*.ts -> app/web/compiled/*.js via local tsc when missing or stale."""
-    expected_outputs = [COMPILED_DIR / "components.js"] + [
-        COMPILED_TABS_DIR / name for name in TAB_JS_ORDER
-    ]
+    expected_outputs = [
+        COMPILED_DIR / "themes.js",
+        COMPILED_DIR / "components.js",
+    ] + [COMPILED_TABS_DIR / name for name in TAB_JS_ORDER]
     needs_compile = any(not p.exists() for p in expected_outputs)
 
     if not needs_compile:
@@ -90,6 +91,8 @@ def build_site(
 
     _ensure_compiled_web()
     styles_css = _read_text(WEB_DIR / "styles.css")
+    themes_css = _read_text(WEB_DIR / "themes.css")
+    themes_js = _read_text(COMPILED_DIR / "themes.js")
     components_js = _read_text(COMPILED_DIR / "components.js")
     tabs_js = "\n\n".join(_read_text(COMPILED_TABS_DIR / name) for name in TAB_JS_ORDER)
 
@@ -148,6 +151,7 @@ def build_site(
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 <style>
 {styles_css}
+{themes_css}
 </style>
 </head>
 <body>
@@ -160,6 +164,10 @@ def build_site(
     </div>
     <div class="header-controls">
       {demo_badge_html}
+      <div class="theme-controls">
+        <select id="themeSelect" class="header-select" aria-label="切换皮肤"></select>
+        <select id="layoutSelect" class="header-select" aria-label="切换布局"></select>
+      </div>
       <div class="hot-reload-pill" id="hotReloadPill" title="检测到 HTTP 预览模式，每 2.5 秒自动检查更新并保持当前标签页">🔄 自动热更新已开启</div>
       <div class="scope-toggle">
         <label>
@@ -533,15 +541,24 @@ const ASSETS_LIABILITIES = {_safe_json_for_script(assets_liabilities)};
 const HOUSEHOLD_CONFIG = {_safe_json_for_script(household_cfg)};
 const IS_DEMO_MODE = {_safe_json_for_script(is_demo)};
 
+{themes_js}
+
 {components_js}
 
 {tabs_js}
 
+initThemeControls();
 initTabNavigation();
 initHttpHotReload();
 initOverviewControls();
 initExplorerControls();
 initCashflowControls();
+
+registerThemeRerenderHook(() => {{
+  renderOverview();
+  renderRadar();
+  renderCashflow();
+}});
 
 renderOverview();
 renderGroceryGuide();

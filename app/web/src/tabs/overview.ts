@@ -413,23 +413,20 @@ function renderOverview(): void {
     });
   });
   const catEntries = Object.entries(catMap).filter(e => e[1] > 0).sort((a, b) => b[1] - a[1]);
-  const palette = [
-    '#2563eb', '#f59e0b', '#10b981', '#8b5cf6', '#ec4899', '#06b6d4', '#ef4444',
-    '#84cc16', '#f97316', '#64748b', '#14b8a6', '#a855f7', '#0ea5e9', '#6366f1',
-    '#eab308', '#d946ef', '#22c55e', '#f43f5e', '#0284c7', '#475569', '#78716c'
-  ];
+  const tc = getActiveTheme().chartColors;
+  const palette = tc.palette;
 
   destroyChart('cat');
   charts.cat = new Chart(document.getElementById('catChart'), {
     type: 'doughnut',
     data: {
       labels: catEntries.map(e => e[0]),
-      datasets: [{ data: catEntries.map(e => +e[1].toFixed(2)), backgroundColor: palette, borderWidth: 2, borderColor: '#fff' }]
+      datasets: [{ data: catEntries.map(e => +e[1].toFixed(2)), backgroundColor: palette, borderWidth: 2, borderColor: tc.border }]
     },
     options: {
       responsive: true, maintainAspectRatio: false,
       plugins: {
-        legend: { position: 'right', labels: { boxWidth: 12, font: { size: 12 } } },
+        legend: { position: 'right', labels: { boxWidth: 12, font: { size: 12 }, color: tc.text } },
         tooltip: { callbacks: { label: (ctx: any) => ` ${ctx.label}: ${fmt(ctx.parsed)}` } }
       }
     }
@@ -443,7 +440,7 @@ function renderOverview(): void {
     storeScope[r.store_std] = r.scope;
   });
   const storeEntries = Object.entries(storeMap).sort((a, b) => b[1] - a[1]).slice(0, 12);
-  const scopeColors: Record<string, string> = { daily_grocery: '#2563eb', daily_household: '#7c3aed', daily_dining: '#f59e0b', road_trip: '#10b981' };
+  const scopeColors: Record<string, string> = { daily_grocery: tc.primary, daily_household: tc.purple, daily_dining: tc.warning, road_trip: tc.positive };
 
   destroyChart('store');
   charts.store = new Chart(document.getElementById('storeChart'), {
@@ -452,14 +449,17 @@ function renderOverview(): void {
       labels: storeEntries.map(e => e[0].split(' (')[0]),
       datasets: [{
         data: storeEntries.map(e => +e[1].toFixed(2)),
-        backgroundColor: storeEntries.map(e => scopeColors[storeScope[e[0]]] || '#64748b'),
+        backgroundColor: storeEntries.map(e => scopeColors[storeScope[e[0]]] || tc.mutedText),
         borderRadius: 6
       }]
     },
     options: {
       indexAxis: 'y', responsive: true, maintainAspectRatio: false,
       plugins: { legend: { display: false }, tooltip: { callbacks: { label: (ctx: any) => ' ' + fmt(ctx.parsed.x) } } },
-      scales: { x: { ticks: { callback: (v: number | string) => '$' + v } }, y: { ticks: { font: { size: 11.5 } } } }
+      scales: {
+        x: { grid: { color: tc.grid }, ticks: { color: tc.mutedText, callback: (v: number | string) => '$' + v } },
+        y: { grid: { display: false }, ticks: { color: tc.text, font: { size: 11.5 } } }
+      }
     }
   });
 
@@ -473,13 +473,13 @@ function renderOverview(): void {
     {
       label: '常规日常变动',
       data: monthRows.map(r => +r.regDaily.toFixed(2)),
-      backgroundColor: allMonths.map((_, i) => barAlpha('#2563eb', i)),
+      backgroundColor: allMonths.map((_, i) => barAlpha(tc.primary, i)),
       borderRadius: 4
     },
     {
       label: '耐用品大件',
       data: monthRows.map(r => +r.durables.toFixed(2)),
-      backgroundColor: allMonths.map((_, i) => barAlpha('#f97316', i)),
+      backgroundColor: allMonths.map((_, i) => barAlpha(tc.warning, i)),
       borderRadius: 4
     }
   ];
@@ -487,7 +487,7 @@ function renderOverview(): void {
     mDatasets.push({
       label: '旅行出游',
       data: monthRows.map(r => +r.roadTrip.toFixed(2)),
-      backgroundColor: allMonths.map((_, i) => barAlpha('#10b981', i)),
+      backgroundColor: allMonths.map((_, i) => barAlpha(tc.positive, i)),
       borderRadius: 4
     });
   }
@@ -500,7 +500,7 @@ function renderOverview(): void {
       const xScale = scales.x;
       ctx.save();
       ctx.font = '700 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
-      ctx.fillStyle = '#0f172a';
+      ctx.fillStyle = getActiveTheme().chartColors.text;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'bottom';
       allMonths.forEach((_, i) => {
@@ -537,10 +537,13 @@ function renderOverview(): void {
     options: {
       responsive: true, maintainAspectRatio: false,
       scales: {
-        x: { stacked: true },
-        y: { stacked: true, suggestedMax: Math.ceil(maxMonthVal * 1.15 / 100) * 100, ticks: { callback: (v: number | string) => '$' + v } }
+        x: { stacked: true, grid: { display: false }, ticks: { color: tc.text } },
+        y: { stacked: true, grid: { color: tc.grid }, suggestedMax: Math.ceil(maxMonthVal * 1.15 / 100) * 100, ticks: { color: tc.mutedText, callback: (v: number | string) => '$' + v } }
       },
-      plugins: { tooltip: { callbacks: { label: (ctx: any) => ` ${ctx.dataset.label}: ${fmt(ctx.parsed.y)}` } } }
+      plugins: {
+        legend: { labels: { color: tc.text } },
+        tooltip: { callbacks: { label: (ctx: any) => ` ${ctx.dataset.label}: ${fmt(ctx.parsed.y)}` } }
+      }
     }
   });
 

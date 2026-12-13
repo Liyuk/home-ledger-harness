@@ -654,6 +654,7 @@ function renderCashflowSimulatedWidgets(activeItems: BaseCostItem[]): void {
     { label: `日常外食 (~$${varDining})`, val: varDining, color: '#ec4899' }
   ].filter(s => s.val > 0);
 
+  const tc = getActiveTheme().chartColors;
   destroyChart('cfDoughnut');
   charts.cfDoughnut = new Chart(document.getElementById('cashflowDoughnutChart'), {
     type: 'doughnut',
@@ -663,13 +664,13 @@ function renderCashflowSimulatedWidgets(activeItems: BaseCostItem[]): void {
         data: budgetSlices.map(s => s.val),
         backgroundColor: budgetSlices.map(s => s.color),
         borderWidth: 2,
-        borderColor: '#fff'
+        borderColor: tc.border
       }]
     },
     options: {
       responsive: true, maintainAspectRatio: false,
       plugins: {
-        legend: { position: 'right', labels: { boxWidth: 12, font: { size: 12 } } },
+        legend: { position: 'right', labels: { boxWidth: 12, font: { size: 12 }, color: tc.text } },
         tooltip: {
           callbacks: {
             label: (ctx: any) => {
@@ -691,21 +692,21 @@ function renderCashflowSimulatedWidgets(activeItems: BaseCostItem[]): void {
         `非房租支出 (${fmt(nonRentTotalMo)})`
       ],
       datasets: [
-        { label: `住房 (${fmtWhole(rentMo)})`, data: [rentMo, 0], backgroundColor: '#1d4ed8', borderRadius: 4 },
-        { label: `其他每月实付 (${fmt(nonRentCashOutflow)})`, data: [nonRentCashOutflow, nonRentCashOutflow], backgroundColor: '#64748b', borderRadius: 4 },
-        { label: `中长期预付摊销 (${fmt(sum.midLongTermAmortized)})`, data: [sum.midLongTermAmortized, sum.midLongTermAmortized], backgroundColor: '#f59e0b', borderRadius: 4 },
-        ...(sum.aiMonthly > 0 ? [{ label: `AI 订阅 (${fmtWhole(sum.aiMonthly)})`, data: [sum.aiMonthly, sum.aiMonthly], backgroundColor: '#7c3aed', borderRadius: 4 }] : []),
-        { label: `变动日常流水 (~${fmtWhole(varTotalMo)})`, data: [varTotalMo, varTotalMo], backgroundColor: '#059669', borderRadius: 4 }
+        { label: `住房 (${fmtWhole(rentMo)})`, data: [rentMo, 0], backgroundColor: tc.primary, borderRadius: 4 },
+        { label: `其他每月实付 (${fmt(nonRentCashOutflow)})`, data: [nonRentCashOutflow, nonRentCashOutflow], backgroundColor: tc.mutedText, borderRadius: 4 },
+        { label: `中长期预付摊销 (${fmt(sum.midLongTermAmortized)})`, data: [sum.midLongTermAmortized, sum.midLongTermAmortized], backgroundColor: tc.warning, borderRadius: 4 },
+        ...(sum.aiMonthly > 0 ? [{ label: `AI 订阅 (${fmtWhole(sum.aiMonthly)})`, data: [sum.aiMonthly, sum.aiMonthly], backgroundColor: tc.purple, borderRadius: 4 }] : []),
+        { label: `变动日常流水 (~${fmtWhole(varTotalMo)})`, data: [varTotalMo, varTotalMo], backgroundColor: tc.positive, borderRadius: 4 }
       ]
     },
     options: {
       indexAxis: 'y', responsive: true, maintainAspectRatio: false,
       scales: {
-        x: { stacked: true, ticks: { callback: (v: number | string) => '$' + Number(v).toLocaleString() } },
-        y: { stacked: true, ticks: { font: { size: 12 } } }
+        x: { stacked: true, grid: { color: tc.grid }, ticks: { color: tc.mutedText, callback: (v: number | string) => '$' + Number(v).toLocaleString() } },
+        y: { stacked: true, grid: { display: false }, ticks: { color: tc.text, font: { size: 12 } } }
       },
       plugins: {
-        legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11.5 } } },
+        legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11.5 }, color: tc.text } },
         tooltip: { callbacks: { label: (ctx: any) => ` ${ctx.dataset.label}: ${fmt(ctx.parsed.x)}` } }
       }
     }

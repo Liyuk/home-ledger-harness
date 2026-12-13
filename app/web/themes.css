@@ -1,0 +1,616 @@
+/* =========================================================================
+   Abstracted Theme & Layout Library
+   8 Flagship Skins ([data-theme="..."]) × 3 Structural Layouts ([data-layout="..."])
+   ========================================================================= */
+
+/* Compact header theme/layout selectors */
+.theme-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.header-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: var(--header-text, #fff);
+  padding: 6px 26px 6px 11px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 14px) calc(50% - 1px), calc(100% - 9px) calc(50% - 1px);
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.header-select:hover {
+  background-color: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+.header-select:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.45);
+}
+.header-select option {
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* Base semantic defaults (also used by swiss) */
+:root,
+[data-theme="swiss"] {
+  --bg: #f7f9fc;
+  --bg-ambient: none;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --surface-hover: #f8fafc;
+  --surface-inset: #f8fafc;
+  --surface-blur: none;
+  --border: #e3e8ef;
+  --border-strong: #cbd5e1;
+  --border-w: 1px;
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.035);
+  --radius: 14px;
+  --header-bg: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+  --header-text: #ffffff;
+  --header-muted: rgba(255, 255, 255, 0.8);
+  --header-border: transparent;
+  --header-tab-accent: #38bdf8;
+  --text: #0f172a;
+  --text-secondary: #334155;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --primary-soft: #eff6ff;
+  --primary-border: #bfdbfe;
+  --primary-ink: #1e3a8a;
+  --green: #059669;
+  --green-soft: #ecfdf5;
+  --green-border: #a7f3d0;
+  --green-ink: #065f46;
+  --amber: #d97706;
+  --amber-soft: #fffbeb;
+  --amber-border: #fde68a;
+  --amber-ink: #92400e;
+  --red: #dc2626;
+  --red-soft: #fef2f2;
+  --red-border: #fecaca;
+  --red-ink: #991b1b;
+  --purple: #7c3aed;
+  --purple-soft: #f5f3ff;
+  --purple-border: #ddd6fe;
+  --purple-ink: #5b21b6;
+  --table-subtotal-bg: #f8fafc;
+  --table-highlight-bg: #f0f9ff;
+  --table-highlight-ink: #0c4a6e;
+  --table-highlight-border: #93c5fd;
+  --table-grand-bg: #f1f5f9;
+  --table-grand-border: #94a3b8;
+  --table-active-col: #dbeafe;
+  --table-active-col-soft: #eff6ff;
+  --table-active-col-ink: #1e3a8a;
+  --font-heading: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+}
+
+/* 2. Frosted Glassmorphism (Light Liquid Glass) */
+[data-theme="glass-light"] {
+  --bg: #eef4fb;
+  --bg-ambient:
+    radial-gradient(at 10% 10%, rgba(186, 230, 253, 0.72) 0px, transparent 48%),
+    radial-gradient(at 88% 12%, rgba(221, 214, 254, 0.72) 0px, transparent 46%),
+    radial-gradient(at 80% 88%, rgba(254, 215, 170, 0.55) 0px, transparent 50%),
+    radial-gradient(at 15% 85%, rgba(167, 243, 208, 0.5) 0px, transparent 50%);
+  --surface: rgba(255, 255, 255, 0.68);
+  --surface-2: rgba(255, 255, 255, 0.52);
+  --surface-hover: rgba(255, 255, 255, 0.85);
+  --surface-inset: rgba(255, 255, 255, 0.55);
+  --surface-blur: blur(18px) saturate(140%);
+  --border: rgba(255, 255, 255, 0.85);
+  --border-strong: rgba(148, 163, 184, 0.35);
+  --shadow: 0 8px 32px rgba(30, 58, 138, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --header-bg: rgba(255, 255, 255, 0.62);
+  --header-text: #0f172a;
+  --header-muted: #475569;
+  --header-border: rgba(255, 255, 255, 0.8);
+  --header-tab-accent: #2563eb;
+  --primary: #2563eb;
+  --primary-soft: rgba(219, 234, 254, 0.65);
+  --green-soft: rgba(209, 250, 229, 0.65);
+  --amber-soft: rgba(254, 243, 199, 0.72);
+  --purple-soft: rgba(237, 233, 254, 0.68);
+}
+[data-theme="glass-light"] header {
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 8px 32px rgba(30, 58, 138, 0.08);
+}
+[data-theme="glass-light"] .tab-btn { color: #475569; }
+[data-theme="glass-light"] .tab-btn:hover { color: #0f172a; background: rgba(255, 255, 255, 0.6); }
+[data-theme="glass-light"] .tab-btn.active { color: #1d4ed8; background: rgba(255, 255, 255, 0.78); }
+[data-theme="glass-light"] .scope-toggle,
+[data-theme="glass-light"] .header-select {
+  background-color: rgba(255, 255, 255, 0.62);
+  border-color: rgba(148, 163, 184, 0.35);
+  color: #0f172a;
+}
+[data-theme="glass-light"] .hot-reload-pill {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(5, 150, 105, 0.35);
+  color: #065f46;
+}
+[data-theme="glass-light"] .demo-pill {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(217, 119, 6, 0.35);
+  color: #92400e;
+}
+
+/* 3. Dark Aurora Glass (Midnight Vision) */
+[data-theme="glass-dark"] {
+  --bg: #070b18;
+  --bg-ambient:
+    radial-gradient(at 15% 15%, rgba(16, 185, 129, 0.2) 0px, transparent 48%),
+    radial-gradient(at 85% 18%, rgba(124, 58, 237, 0.28) 0px, transparent 48%),
+    radial-gradient(at 70% 88%, rgba(14, 165, 233, 0.18) 0px, transparent 48%);
+  --surface: rgba(17, 24, 42, 0.66);
+  --surface-2: rgba(30, 41, 69, 0.62);
+  --surface-hover: rgba(39, 53, 88, 0.65);
+  --surface-inset: rgba(15, 23, 42, 0.58);
+  --surface-blur: blur(18px) saturate(140%);
+  --border: rgba(148, 163, 184, 0.2);
+  --border-strong: rgba(148, 163, 184, 0.35);
+  --shadow: 0 12px 36px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --header-bg: rgba(13, 19, 36, 0.68);
+  --header-text: #f8fafc;
+  --header-muted: rgba(203, 213, 225, 0.8);
+  --header-border: rgba(148, 163, 184, 0.2);
+  --header-tab-accent: #38bdf8;
+  --text: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --muted: #94a3b8;
+  --primary: #38bdf8;
+  --primary-soft: rgba(56, 189, 248, 0.14);
+  --primary-border: rgba(56, 189, 248, 0.35);
+  --primary-ink: #bae6fd;
+  --green: #34d399;
+  --green-soft: rgba(16, 185, 129, 0.14);
+  --green-border: rgba(52, 211, 153, 0.35);
+  --green-ink: #a7f3d0;
+  --amber: #fbbf24;
+  --amber-soft: rgba(245, 158, 11, 0.14);
+  --amber-border: rgba(251, 191, 36, 0.35);
+  --amber-ink: #fde68a;
+  --red: #fb7185;
+  --red-soft: rgba(244, 63, 94, 0.14);
+  --red-border: rgba(251, 113, 133, 0.35);
+  --red-ink: #fecdd3;
+  --purple: #a78bfa;
+  --purple-soft: rgba(139, 92, 246, 0.16);
+  --purple-border: rgba(167, 139, 250, 0.35);
+  --purple-ink: #ddd6fe;
+  --table-subtotal-bg: rgba(30, 41, 69, 0.5);
+  --table-highlight-bg: rgba(56, 189, 248, 0.14);
+  --table-highlight-ink: #bae6fd;
+  --table-highlight-border: rgba(56, 189, 248, 0.4);
+  --table-grand-bg: rgba(30, 41, 69, 0.78);
+  --table-grand-border: rgba(148, 163, 184, 0.45);
+  --table-active-col: rgba(56, 189, 248, 0.22);
+  --table-active-col-soft: rgba(56, 189, 248, 0.12);
+  --table-active-col-ink: #e0f2fe;
+}
+[data-theme="glass-dark"] header {
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+/* 4. Linear Dark (Obsidian Pro) */
+[data-theme="linear-dark"] {
+  --bg: #0b0d12;
+  --bg-ambient: none;
+  --surface: #131722;
+  --surface-2: #1a2030;
+  --surface-hover: #1f273a;
+  --surface-inset: #0f131c;
+  --surface-blur: none;
+  --border: #232a3b;
+  --border-strong: #323c54;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+  --header-bg: #0f121a;
+  --header-text: #f8fafc;
+  --header-muted: #94a3b8;
+  --header-border: #232a3b;
+  --header-tab-accent: #818cf8;
+  --text: #e2e8f0;
+  --text-secondary: #cbd5e1;
+  --muted: #94a3b8;
+  --primary: #818cf8;
+  --primary-soft: rgba(99, 102, 241, 0.15);
+  --primary-border: rgba(129, 140, 248, 0.35);
+  --primary-ink: #c7d2fe;
+  --green: #34d399;
+  --green-soft: rgba(16, 185, 129, 0.13);
+  --green-border: rgba(52, 211, 153, 0.35);
+  --green-ink: #a7f3d0;
+  --amber: #fbbf24;
+  --amber-soft: rgba(245, 158, 11, 0.13);
+  --amber-border: rgba(251, 191, 36, 0.35);
+  --amber-ink: #fde68a;
+  --red: #fb7185;
+  --red-soft: rgba(244, 63, 94, 0.13);
+  --red-border: rgba(251, 113, 133, 0.35);
+  --red-ink: #fecdd3;
+  --purple: #a78bfa;
+  --purple-soft: rgba(139, 92, 246, 0.15);
+  --purple-border: rgba(167, 139, 250, 0.35);
+  --purple-ink: #ddd6fe;
+  --table-subtotal-bg: #171c29;
+  --table-highlight-bg: rgba(99, 102, 241, 0.14);
+  --table-highlight-ink: #c7d2fe;
+  --table-highlight-border: rgba(129, 140, 248, 0.4);
+  --table-grand-bg: #1b2232;
+  --table-grand-border: #3a4663;
+  --table-active-col: rgba(99, 102, 241, 0.22);
+  --table-active-col-soft: rgba(99, 102, 241, 0.12);
+  --table-active-col-ink: #e0e7ff;
+}
+[data-theme="linear-dark"] header {
+  border-bottom: 1px solid #232a3b;
+}
+
+/* 5. Warm Paper / Muji Editorial */
+[data-theme="muji-paper"] {
+  --bg: #faf6f0;
+  --bg-ambient: none;
+  --surface: #fffdf9;
+  --surface-2: #f2ebe0;
+  --surface-hover: #f7f1e7;
+  --surface-inset: #f5efe5;
+  --surface-blur: none;
+  --border: #e6ddd0;
+  --border-strong: #d4c7b4;
+  --shadow: 0 1px 3px rgba(44, 36, 30, 0.05), 0 4px 14px rgba(44, 36, 30, 0.03);
+  --header-bg: linear-gradient(135deg, #3c3128 0%, #5a4636 100%);
+  --header-text: #fdfaf5;
+  --header-muted: rgba(253, 250, 245, 0.78);
+  --header-tab-accent: #e09f7d;
+  --text: #2c241e;
+  --text-secondary: #4e4238;
+  --muted: #7a6c5e;
+  --primary: #c25e3e;
+  --primary-soft: #f9ebe4;
+  --primary-border: #ebc8b8;
+  --primary-ink: #7f321b;
+  --green: #5a7a5c;
+  --green-soft: #ecf2ec;
+  --green-border: #c2d4c2;
+  --green-ink: #344d35;
+  --amber: #b07d2b;
+  --amber-soft: #f9f2e1;
+  --amber-border: #e9d7ad;
+  --amber-ink: #704b12;
+  --red: #a84438;
+  --red-soft: #f8e9e6;
+  --red-border: #e6bfb8;
+  --red-ink: #6e241c;
+  --purple: #7e6a7c;
+  --purple-soft: #f1edf1;
+  --purple-border: #d4c8d3;
+  --purple-ink: #4a3a49;
+  --table-subtotal-bg: #f6f0e6;
+  --table-highlight-bg: #f9ebe4;
+  --table-highlight-ink: #7f321b;
+  --table-highlight-border: #dfae96;
+  --table-grand-bg: #efe7da;
+  --table-grand-border: #bfb09a;
+  --table-active-col: #f4e2d8;
+  --table-active-col-soft: #faf0ea;
+  --table-active-col-ink: #7f321b;
+}
+
+/* 6. Financial Times Retro Ledger */
+[data-theme="ft-ledger"] {
+  --bg: #fff1e5;
+  --bg-ambient: none;
+  --surface: #fff9f4;
+  --surface-2: #f7e4d3;
+  --surface-hover: #fbeee2;
+  --surface-inset: #faece0;
+  --surface-blur: none;
+  --border: #d8c7b8;
+  --border-strong: #9c8a7a;
+  --shadow: none;
+  --header-bg: #fff1e5;
+  --header-text: #1f1916;
+  --header-muted: #594e46;
+  --header-tab-accent: #990f3d;
+  --text: #1f1916;
+  --text-secondary: #3f3631;
+  --muted: #665b53;
+  --primary: #0d7680;
+  --primary-soft: #e6f2f3;
+  --primary-border: #9bc5c9;
+  --primary-ink: #074c52;
+  --green: #09825d;
+  --green-soft: #e6f4ef;
+  --green-border: #a3d4c2;
+  --green-ink: #06523b;
+  --amber: #c46c0a;
+  --amber-soft: #fdf0e0;
+  --amber-border: #ebc89a;
+  --amber-ink: #7a4105;
+  --red: #990f3d;
+  --red-soft: #f9e6ec;
+  --red-border: #dfa5b8;
+  --red-ink: #660828;
+  --purple: #593380;
+  --purple-soft: #f0eaf6;
+  --purple-border: #cbb7de;
+  --purple-ink: #381e52;
+  --table-subtotal-bg: #faede1;
+  --table-highlight-bg: #e6f2f3;
+  --table-highlight-ink: #074c52;
+  --table-highlight-border: #0d7680;
+  --table-grand-bg: #f3e0cf;
+  --table-grand-border: #1f1916;
+  --table-active-col: #f6dfd4;
+  --table-active-col-soft: #fcece4;
+  --table-active-col-ink: #660828;
+  --font-heading: Georgia, "Times New Roman", "Songti SC", "STSong", serif;
+}
+[data-theme="ft-ledger"] header {
+  border-bottom: 3px double #1f1916;
+  box-shadow: none;
+}
+[data-theme="ft-ledger"] .tab-btn { color: #594e46; }
+[data-theme="ft-ledger"] .tab-btn:hover { color: #1f1916; background: rgba(153, 15, 61, 0.06); }
+[data-theme="ft-ledger"] .tab-btn.active { color: #990f3d; background: rgba(153, 15, 61, 0.08); }
+[data-theme="ft-ledger"] .scope-toggle,
+[data-theme="ft-ledger"] .header-select {
+  background-color: #fff9f4;
+  border: 1px solid #b8a696;
+  color: #1f1916;
+}
+[data-theme="ft-ledger"] .hot-reload-pill {
+  background: #e6f4ef;
+  border-color: #09825d;
+  color: #06523b;
+}
+[data-theme="ft-ledger"] .demo-pill {
+  background: #fdf0e0;
+  border-color: #c46c0a;
+  color: #7a4105;
+}
+[data-theme="ft-ledger"] th {
+  border-top: 2px solid #1f1916;
+  border-bottom: 1.5px solid #1f1916;
+}
+
+/* 7. Nordic Sage & Pine */
+[data-theme="nordic-sage"] {
+  --bg: #f1f5f2;
+  --bg-ambient: none;
+  --surface: #ffffff;
+  --surface-2: #e6efe9;
+  --surface-hover: #f3f7f4;
+  --surface-inset: #eef4f0;
+  --surface-blur: none;
+  --border: #d5e2d9;
+  --border-strong: #b4cab9;
+  --shadow: 0 1px 3px rgba(27, 67, 50, 0.05), 0 4px 14px rgba(27, 67, 50, 0.04);
+  --header-bg: linear-gradient(135deg, #122c21 0%, #1b4332 60%, #2d6a4f 100%);
+  --header-text: #f4faf6;
+  --header-muted: rgba(244, 250, 246, 0.78);
+  --header-tab-accent: #74c69d;
+  --text: #1b2b22;
+  --text-secondary: #354a3e;
+  --muted: #55695c;
+  --primary: #1b4332;
+  --primary-soft: #e6f2ec;
+  --primary-border: #a7c9b6;
+  --primary-ink: #122c21;
+  --green: #2d6a4f;
+  --green-soft: #e7f4ed;
+  --green-border: #9fd0b6;
+  --green-ink: #1b4332;
+  --amber: #c77708;
+  --amber-soft: #fdf4e3;
+  --amber-border: #f0d199;
+  --amber-ink: #7d4904;
+  --red: #b45309;
+  --red-soft: #fef2e8;
+  --red-border: #f3c49d;
+  --red-ink: #78350f;
+  --purple: #52796f;
+  --purple-soft: #ebf2f0;
+  --purple-border: #b8d0ca;
+  --purple-ink: #2f4a43;
+  --table-subtotal-bg: #eef4f0;
+  --table-highlight-bg: #e3f0e9;
+  --table-highlight-ink: #1b4332;
+  --table-highlight-border: #74c69d;
+  --table-grand-bg: #dce9e1;
+  --table-grand-border: #52796f;
+  --table-active-col: #d8ece1;
+  --table-active-col-soft: #edf6f1;
+  --table-active-col-ink: #1b4332;
+}
+
+/* 8. Neo-Brutalism (Gumroad / Indie Pop) */
+[data-theme="neo-brutal"] {
+  --bg: #fffdf5;
+  --bg-ambient: none;
+  --surface: #ffffff;
+  --surface-2: #fef9c3;
+  --surface-hover: #fefce8;
+  --surface-inset: #f9fafb;
+  --surface-blur: none;
+  --border: #111111;
+  --border-strong: #111111;
+  --border-w: 2.5px;
+  --shadow: 4px 4px 0 #111111;
+  --header-bg: #111111;
+  --header-text: #ffffff;
+  --header-muted: rgba(255, 255, 255, 0.8);
+  --header-tab-accent: #facc15;
+  --text: #111111;
+  --text-secondary: #1f2937;
+  --muted: #4b5563;
+  --primary: #2563eb;
+  --primary-soft: #bae6fd;
+  --primary-border: #111111;
+  --primary-ink: #111111;
+  --green: #15803d;
+  --green-soft: #bbf7d0;
+  --green-border: #111111;
+  --green-ink: #111111;
+  --amber: #b45309;
+  --amber-soft: #fef08a;
+  --amber-border: #111111;
+  --amber-ink: #111111;
+  --red: #be123c;
+  --red-soft: #fecdd3;
+  --red-border: #111111;
+  --red-ink: #111111;
+  --purple: #7e22ce;
+  --purple-soft: #e9d5ff;
+  --purple-border: #111111;
+  --purple-ink: #111111;
+  --table-subtotal-bg: #f3f4f6;
+  --table-highlight-bg: #fef08a;
+  --table-highlight-ink: #111111;
+  --table-highlight-border: #111111;
+  --table-grand-bg: #bbf7d0;
+  --table-grand-border: #111111;
+  --table-active-col: #bae6fd;
+  --table-active-col-soft: #e0f2fe;
+  --table-active-col-ink: #111111;
+}
+[data-theme="neo-brutal"] .card,
+[data-theme="neo-brutal"] .kpi-card,
+[data-theme="neo-brutal"] .store-card,
+[data-theme="neo-brutal"] .subtabs-wrap {
+  border-width: 2.5px;
+  box-shadow: 4px 4px 0 #111111;
+}
+[data-theme="neo-brutal"] .kpi-card::before { display: none; }
+[data-theme="neo-brutal"] .grid-4 > .kpi-card:nth-child(1) { background: #fef08a; }
+[data-theme="neo-brutal"] .grid-4 > .kpi-card:nth-child(2) { background: #bbf7d0; }
+[data-theme="neo-brutal"] .grid-4 > .kpi-card:nth-child(3) { background: #bae6fd; }
+[data-theme="neo-brutal"] .grid-4 > .kpi-card:nth-child(4) { background: #fecdd3; }
+[data-theme="neo-brutal"] .pill-btn,
+[data-theme="neo-brutal"] .subtab-btn {
+  border: 2px solid #111111;
+  font-weight: 600;
+}
+[data-theme="neo-brutal"] .pill-btn.active,
+[data-theme="neo-brutal"] .subtab-btn.active {
+  background: #facc15;
+  color: #111111;
+  box-shadow: 2px 2px 0 #111111;
+}
+
+/* Apply ambient backdrop & blur across themed elements */
+body {
+  background-color: var(--bg);
+  background-image: var(--bg-ambient);
+  background-attachment: fixed;
+  color: var(--text);
+}
+h1, h2, h3 { font-family: var(--font-heading); }
+.card,
+.kpi-card,
+.store-card,
+.subtabs-wrap {
+  backdrop-filter: var(--surface-blur);
+  -webkit-backdrop-filter: var(--surface-blur);
+}
+
+/* =========================================================================
+   3 Structural Layout Modes ([data-layout="..."])
+   ========================================================================= */
+
+/* 1. Classic Balanced (default) */
+[data-layout="classic"] {
+  --radius: 14px;
+}
+
+/* 2. Bento Floating Tile Layout */
+[data-layout="bento"] {
+  --radius: 22px;
+}
+[data-layout="bento"] header {
+  max-width: 1400px;
+  margin: 14px auto 0;
+  border-radius: 22px;
+  position: relative;
+  top: 0;
+  padding: 18px 26px 0;
+}
+[data-layout="bento"] main {
+  margin-top: 22px;
+}
+[data-layout="bento"] .kpi-value {
+  font-size: 30px;
+  letter-spacing: -0.025em;
+}
+[data-layout="bento"] .kpi-card {
+  padding: 22px 24px;
+}
+[data-layout="bento"] .card {
+  padding: 26px 28px;
+}
+@media (max-width: 1440px) {
+  [data-layout="bento"] header {
+    margin: 12px 18px 0;
+  }
+}
+
+/* 3. Editorial / Compact Quant Layout */
+[data-layout="editorial"] {
+  --radius: 4px;
+}
+[data-layout="editorial"] header {
+  padding: 12px 24px 0;
+}
+[data-layout="editorial"] .header-top {
+  margin-bottom: 8px;
+}
+[data-layout="editorial"] .header-title h1 {
+  font-size: 19px;
+}
+[data-layout="editorial"] .tab-btn {
+  padding: 8px 14px;
+  font-size: 13px;
+}
+[data-layout="editorial"] main {
+  margin-top: 18px;
+}
+[data-layout="editorial"] .grid {
+  gap: 14px;
+}
+[data-layout="editorial"] .section-gap {
+  margin-top: 16px;
+}
+[data-layout="editorial"] .card {
+  padding: 18px 20px;
+}
+[data-layout="editorial"] .kpi-card {
+  padding: 14px 16px;
+  min-height: 104px;
+}
+[data-layout="editorial"] .kpi-value {
+  font-size: 24px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+[data-layout="editorial"] th,
+[data-layout="editorial"] td {
+  padding: 8px 10px;
+  font-size: 12.5px;
+}
+[data-layout="editorial"] .badge {
+  border-radius: 4px;
+}

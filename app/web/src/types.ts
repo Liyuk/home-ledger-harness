@@ -348,6 +348,30 @@ interface MonthReconciliationRow {
 
 type NumericReconciliationKey = Exclude<keyof MonthReconciliationRow, 'month'>;
 
+type ThemeLayoutMode = 'classic' | 'bento' | 'editorial';
+
+interface ThemeChartColors {
+  primary: string;
+  secondary: string;
+  positive: string;
+  warning: string;
+  danger: string;
+  purple: string;
+  palette: string[];
+  text: string;
+  mutedText: string;
+  grid: string;
+  border: string;
+}
+
+interface ThemeDefinition {
+  id: string;
+  label: string;
+  isDark: boolean;
+  defaultLayout: ThemeLayoutMode;
+  chartColors: ThemeChartColors;
+}
+
 // Globals injected by app/scripts/build_site.py & Chart.js CDN
 declare const RAW_RECEIPTS: Receipt[];
 declare const PRICE_DB: WhitelistPricesData;

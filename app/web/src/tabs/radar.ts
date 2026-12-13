@@ -132,6 +132,8 @@ function renderRadar(): void {
     if (!t) return;
     const prices = t.points.map(p => p.p);
 
+    const tc = getActiveTheme().chartColors;
+    const lineColor = t.chg > 5 ? tc.danger : t.chg < -5 ? tc.positive : tc.primary;
     destroyChart('radar');
     charts.radar = new Chart(document.getElementById('radarChart'), {
       type: 'line',
@@ -140,15 +142,21 @@ function renderRadar(): void {
         datasets: [{
           label: `${t.key} (${t.unit})`,
           data: prices,
-          borderColor: t.chg > 5 ? '#dc2626' : t.chg < -5 ? '#059669' : '#2563eb',
-          backgroundColor: t.chg > 5 ? 'rgba(220,38,38,0.12)' : t.chg < -5 ? 'rgba(5,150,105,0.12)' : 'rgba(37,99,235,0.12)',
+          borderColor: lineColor,
+          backgroundColor: lineColor + '22',
           fill: true, tension: 0.25, pointRadius: 6, pointHoverRadius: 8
         }]
       },
       options: {
         responsive: true, maintainAspectRatio: false,
-        scales: { y: { beginAtZero: false, ticks: { callback: (v: number | string) => '$' + Number(v).toFixed(2) } } },
-        plugins: { tooltip: { callbacks: { label: (ctx: any) => ` $${Number(ctx.parsed.y).toFixed(2)} (${t.unit})` } } }
+        scales: {
+          x: { grid: { color: tc.grid }, ticks: { color: tc.mutedText } },
+          y: { beginAtZero: false, grid: { color: tc.grid }, ticks: { color: tc.mutedText, callback: (v: number | string) => '$' + Number(v).toFixed(2) } }
+        },
+        plugins: {
+          legend: { labels: { color: tc.text } },
+          tooltip: { callbacks: { label: (ctx: any) => ` $${Number(ctx.parsed.y).toFixed(2)} (${t.unit})` } }
+        }
       }
     });
 
@@ -164,15 +172,15 @@ function renderRadar(): void {
         <div class="callout ${t.chg > 5 ? 'callout-amber' : t.chg < -5 ? 'callout-green' : 'callout-blue'}">
           <h3 style="margin:0 0 8px;">${t.key} · ${t.store}</h3>
           <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:12px;">
-            <div style="background:#fff; padding:10px; border-radius:8px; text-align:center;">
+            <div style="background:var(--surface); padding:10px; border-radius:8px; text-align:center; border:1px solid var(--border);">
               <div style="font-size:11.5px; color:var(--muted);">历史最低</div>
               <div style="font-size:18px; font-weight:800; color:var(--green);">$${t.minP.toFixed(2)}</div>
             </div>
-            <div style="background:#fff; padding:10px; border-radius:8px; text-align:center;">
+            <div style="background:var(--surface); padding:10px; border-radius:8px; text-align:center; border:1px solid var(--border);">
               <div style="font-size:11.5px; color:var(--muted);">历史最高</div>
               <div style="font-size:18px; font-weight:800; color:var(--red);">$${t.maxP.toFixed(2)}</div>
             </div>
-            <div style="background:#fff; padding:10px; border-radius:8px; text-align:center;">
+            <div style="background:var(--surface); padding:10px; border-radius:8px; text-align:center; border:1px solid var(--border);">
               <div style="font-size:11.5px; color:var(--muted);">首末涨跌幅</div>
               <div style="font-size:18px; font-weight:800;">${t.chg > 0 ? '+' : ''}${t.chg.toFixed(1)}%</div>
             </div>
