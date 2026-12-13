@@ -399,14 +399,25 @@ function initThemeControls(): void {
 
   let savedTheme = 'swiss';
   let savedLayout: ThemeLayoutMode | undefined;
+  let queryThemeApplied = false;
   try {
-    const t = localStorage.getItem(THEME_STORAGE_KEY);
-    if (t) {
-      const normalized = t === 'muji-paper' ? 'hobonichi' : t;
-      if (THEME_REGISTRY.some(x => x.id === normalized)) savedTheme = normalized;
+    const queryTheme = new URLSearchParams(window.location.search).get('theme');
+    if (queryTheme) {
+      const normalizedQ = queryTheme === 'muji-paper' ? 'hobonichi' : queryTheme;
+      if (THEME_REGISTRY.some(x => x.id === normalizedQ)) {
+        savedTheme = normalizedQ;
+        queryThemeApplied = true;
+      }
+    }
+    if (!queryThemeApplied) {
+      const t = localStorage.getItem(THEME_STORAGE_KEY);
+      if (t) {
+        const normalized = t === 'muji-paper' ? 'hobonichi' : t;
+        if (THEME_REGISTRY.some(x => x.id === normalized)) savedTheme = normalized;
+      }
     }
     const l = localStorage.getItem(LAYOUT_STORAGE_KEY);
-    if (l === 'classic' || l === 'bento' || l === 'editorial') savedLayout = l;
+    if (!queryThemeApplied && (l === 'classic' || l === 'bento' || l === 'editorial')) savedLayout = l;
   } catch (_) {}
 
   applyTheme(savedTheme, savedLayout, true);

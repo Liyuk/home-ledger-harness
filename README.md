@@ -4,6 +4,7 @@
 *Zero bank sync. Zero cloud SaaS. Strict `$0.00` reconciliation. Built to be driven by any AI coding agent.*
 
 [![Live 6-Month Demo](https://img.shields.io/badge/Live_Demo-6--Month_Interactive_Dashboard-2563eb?style=for-the-badge)](https://liyuk.github.io/home-ledger-harness/)
+[![Release v1.0.0](https://img.shields.io/badge/Release-v1.0.0-0f172a?style=for-the-badge)](https://github.com/Liyuk/home-ledger-harness/releases/tag/v1.0.0)
 [![Zero Dependencies](https://img.shields.io/badge/Python_3-Stdlib_Only-059669?style=for-the-badge)](#quickstart)
 [![Pure TypeScript](https://img.shields.io/badge/TypeScript-Strict_Framework--Free-3178c6?style=for-the-badge)](#quickstart)
 [![Themes](https://img.shields.io/badge/Themes-12_Skins_%C3%97_3_Layouts-0d9488?style=for-the-badge)](#5--12-skin--3-layout-theme-engine)
@@ -17,6 +18,11 @@
 ## Screenshots / Preview
 
 Rendered directly from the built-in 6-month synthetic Seattle demo (`2026-07` – `2026-12`, 164 receipts, 601 line items, 22 whitelist SKUs, `Seed = 20261213`, 0% personal data):
+
+### 0. Interactive Walkthrough (Theme Switching · Share Center · Pre-Grocery Checklist)
+*14-second loop cycling through Swiss Fintech Light, Morandi Clay, Hobonichi Dot-Grid, Dark Aurora Glass, Retro Classic Mac OS, E-Ink Monochrome, the local-first Share Center modal, and the 30-second Pre-Grocery Quick Checklist.*
+
+![Home Ledger Interactive Walkthrough](docs/screenshots/demo-walkthrough.gif)
 
 ### 1. Overview & 6-Month Before/After Reconciliation (`📊 1. 总账与大头`)
 *Demo banner, 4 Hero KPI cards, `$0.00`-reconciled monthly ledger table, isolated HYSA reserve, and 6-month Before (`Jul–Sep`: `$1,797/mo` regular daily / `$7,698/mo` regular cash outflow) vs. After (`Oct–Dec`: `$1,220/mo` regular daily / `$7,054/mo` regular cash outflow — saving `~$644/mo` / `~$7,700/yr`).*
