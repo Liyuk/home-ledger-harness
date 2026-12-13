@@ -18,9 +18,33 @@ interface TopItemRow extends ReceiptItem {
   scope: ReceiptScope;
 }
 
-function initOverviewControls(): void {
-  const monthSet = getAllReceiptMonths().reverse();
-  const options: MonthOption[] = [{ value: 'all', label: formatMonthLabel('all') }];
+function renderOverviewYearAndMonthPickers(): void {
+  const years = getAllReceiptYears().reverse();
+  const yearContainer = document.getElementById('overviewYearPicker');
+  if (yearContainer) {
+    if (years.length > 0) {
+      const yearOptions = [{ value: 'all', label: '全部年份' }, ...years.map(y => ({ value: y, label: `${y}年` }))];
+      yearContainer.innerHTML =
+        '<span style="font-size:13px; font-weight:700; color:var(--text); margin-right:2px;">📆 年份：</span>' +
+        yearOptions.map(opt => `<button class="pill-btn ${opt.value === selectedOverviewYear ? 'active' : ''}" data-year="${opt.value}">${opt.label}</button>`).join('');
+      yearContainer.querySelectorAll<HTMLElement>('.pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedOverviewYear = btn.dataset.year || 'all';
+          selectedOverviewMonth = 'all';
+          renderOverviewYearAndMonthPickers();
+          renderOverview();
+        });
+      });
+    } else {
+      yearContainer.innerHTML = '';
+    }
+  }
+
+  const monthSet = getFilteredReceiptMonths(selectedOverviewYear).reverse();
+  const options: MonthOption[] = [{
+    value: 'all',
+    label: selectedOverviewYear === 'all' ? formatMonthLabel('all') : `${selectedOverviewYear}全年`
+  }];
   monthSet.forEach(m => {
     options.push({ value: m, label: formatMonthLabel(m) });
   });
@@ -29,6 +53,10 @@ function initOverviewControls(): void {
     selectedOverviewMonth = month;
     renderOverview();
   });
+}
+
+function initOverviewControls(): void {
+  renderOverviewYearAndMonthPickers();
 
   const roadTripToggle = document.getElementById('toggleRoadTrip') as HTMLInputElement | null;
   if (roadTripToggle) {
@@ -312,9 +340,12 @@ function renderDataHygieneCard(): void {
 }
 
 function renderOverview(): void {
-  const allMonths = getAllReceiptMonths();
-  const inMonth = (r: Receipt): boolean =>
-    selectedOverviewMonth === 'all' ? true : (r.date || '').startsWith(selectedOverviewMonth);
+  const allMonths = getFilteredReceiptMonths(selectedOverviewYear);
+  const inMonth = (r: Receipt): boolean => {
+    if (selectedOverviewMonth !== 'all') return (r.date || '').startsWith(selectedOverviewMonth);
+    if (selectedOverviewYear !== 'all') return (r.date || '').startsWith(selectedOverviewYear + '-');
+    return true;
+  };
   const active = RAW_RECEIPTS.filter(r =>
     inMonth(r) &&
     (r.status === 'active' || r.status === 'cancelled_pair') &&
@@ -343,7 +374,10 @@ function renderOverview(): void {
   const hintEl = document.getElementById('overviewMonthHint');
   if (hintEl) {
     const scopeNote = includeRoadTrip ? '已计入旅行出游' : '已隐藏旅行出游';
-    hintEl.textContent = `${formatMonthLabel(selectedOverviewMonth)} · ${active.length} 笔有效单据（${scopeNote}）`;
+    const periodText = selectedOverviewMonth !== 'all'
+      ? formatMonthLabel(selectedOverviewMonth)
+      : (selectedOverviewYear !== 'all' ? `${selectedOverviewYear}全年` : formatMonthLabel('all'));
+    hintEl.textContent = `${periodText} · ${active.length} 笔有效单据（${scopeNote}）`;
   }
 
   const ledgerMonths = selectedOverviewMonth === 'all' ? allMonths : [selectedOverviewMonth];

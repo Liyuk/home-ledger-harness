@@ -1,0 +1,28 @@
+# Synthetic Weekly Grocery Flyer (Seattle / Bellevue Demo)
+# Format: Store | Item Name | Price (USD) | Unit | Promo Note
+
+Costco (Seattle) | Wild Pacific Sockeye Salmon Fillet | 10.99 | $/lb | Seasonal Flash Deal
+Costco (Seattle) | Organic Free-Range Eggs 24ct | 8.49 | /box | $0.50 Instant Savings
+QFC | Boneless Skinless Chicken Thighs | 4.49 | $/lb | 20% OFF Member Special
+QFC | Washington Honeycrisp Apples | 1.29 | $/lb | Harvest Digital Coupon
+PCC Community Markets | Organic Silken Tofu | 2.69 | /box | 10% OFF Weekly Sale
+Trader Joe's (Ballard) | Sourdough Bread Loaf | 3.79 | /loaf | Everyday Low Price
+QFC | Sparkling Cola 12-Pack | 5.99 | /pack | Buy 2 Get 2 Free
+QFC | Frosted Cinnamon Cereal | 3.99 | /box | Mega Event
+Costco (Seattle) | Giant Assorted Candy Tub | 14.99 | /tub | $3.00 Off
+QFC | Flavored Tortilla Chips Party Size | 3.49 | /bag | Must Buy 3
+PCC Community Markets | Artisanal Lavender Bath Salts | 12.99 | /jar | Weekend Feature
+Costco (Seattle) | Bottled Energy Drink 24-Pack | 24.99 | /case | Limited Time
+QFC | Frozen Pepperoni Pizza | 4.99 | /box | Digital Deal
+QFC | Chocolate Sandwich Cookies | 2.99 | /pack | Member Price
+PCC Community Markets | Imported Truffle Popcorn | 5.49 | /bag | Staff Pick
+QFC | Bottled Iced Coffee 48oz | 4.49 | /bottle | Mix & Match
+Costco (Seattle) | Holiday Gift Mug Set | 19.99 | /set | While Supplies Last
+QFC | Pre-Cut Fruit Bowl | 7.99 | /bowl | Save $1.00
+QFC | Microwave Mac & Cheese Cups | 6.49 | /pack | 4-Pack Deal
+PCC Community Markets | Cold-Pressed Kale Juice 12oz | 6.99 | /bottle | Organic Week
+QFC | Sweetened Greek Yogurt Dessert | 3.99 | /pack | Hot Offer
+Costco (Seattle) | Decorative Fleece Throw | 15.99 | /each | Coupon Book
+QFC | Canned Pasta Rings | 1.25 | /can | 4 for $5
+QFC | Barbecue Sauce Squeeze Bottle | 2.79 | /bottle | Weekly Special
+PCC Community Markets | Scented Soy Candle | 16.99 | /each | Seasonal Promo

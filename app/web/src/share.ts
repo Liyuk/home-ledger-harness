@@ -1356,4 +1356,10 @@ function initShareCenter(): void {
   }
   if (downloadBtn) downloadBtn.addEventListener('click', downloadSharePng);
   if (copyBtn) copyBtn.addEventListener('click', () => { void copySharePng(); });
+
+  try {
+    if (new URLSearchParams(window.location.search).get('share') === '1') {
+      openShareCenter();
+    }
+  } catch (_) {}
 }

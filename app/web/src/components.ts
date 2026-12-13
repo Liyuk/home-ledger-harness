@@ -10,6 +10,7 @@ const SCOPE_LABELS: Record<string, ScopeLabel> = {
 };
 
 let includeRoadTrip: boolean = true;
+let selectedOverviewYear: string = 'all';
 let selectedOverviewMonth: string = 'all';
 let ovMonthReceiptsCollapsed: boolean = false;
 let selectedFixedPayer: string = 'all';
@@ -49,6 +50,16 @@ function formatMonthLabel(monthStr: string): string {
 
 function getAllReceiptMonths(): string[] {
   return Array.from(new Set(RAW_RECEIPTS.map(r => (r.date || '').slice(0, 7)).filter(Boolean))).sort();
+}
+
+function getAllReceiptYears(): string[] {
+  return Array.from(new Set(getAllReceiptMonths().map(m => m.slice(0, 4)).filter(Boolean))).sort();
+}
+
+function getFilteredReceiptMonths(year: string = selectedOverviewYear): string[] {
+  const all = getAllReceiptMonths();
+  if (!year || year === 'all') return all;
+  return all.filter(m => m.startsWith(year + '-'));
 }
 
 function getConfiguredPayers(): PayerConfig[] {
@@ -348,6 +359,11 @@ function initTabNavigation(): void {
   });
 
   try {
+    const queryTab = new URLSearchParams(window.location.search).get('tab');
+    if (queryTab) {
+      activateTab(queryTab);
+      return;
+    }
     const savedSubTab = sessionStorage.getItem('activeDailySubTab');
     if (savedSubTab && DAILY_SUBTABS.includes(savedSubTab)) {
       activateDailySubTab(savedSubTab);

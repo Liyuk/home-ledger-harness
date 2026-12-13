@@ -723,6 +723,78 @@ tr.whatif-highlight {
   line-height: 1.5;
 }
 
+/* Pre-Grocery 30-Second Quick Checklist */
+.shop-checklist {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.shop-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-inset, var(--surface-2));
+  cursor: pointer;
+  transition: opacity 0.14s ease, border-color 0.14s ease;
+}
+.shop-row:hover {
+  border-color: var(--primary);
+}
+.shop-row.checked {
+  opacity: 0.5;
+}
+.shop-row.checked .shop-row-title {
+  text-decoration: line-through;
+}
+.shop-check {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.shop-row-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.shop-row-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.35;
+}
+.shop-row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.shop-price-pill {
+  flex-shrink: 0;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+@media (max-width: 820px) {
+  .shop-checklist {
+    grid-template-columns: 1fr;
+  }
+  .shop-check {
+    width: 21px;
+    height: 21px;
+  }
+}
+
 footer {
   text-align: center;
   color: var(--muted);
@@ -2340,7 +2412,10 @@ h1, h2, h3 { font-family: var(--font-heading); }
   <section id="tab-overview" class="tab-panel active">
     <div class="card" style="padding: 16px 22px; margin-bottom: 22px;">
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
-        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;" id="overviewMonthPicker"></div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;" id="overviewYearPicker"></div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;" id="overviewMonthPicker"></div>
+        </div>
         <div id="overviewMonthHint" class="mono" style="font-size:12.5px;">全周期汇总</div>
       </div>
     </div>
@@ -3203,6 +3278,7 @@ const SCOPE_LABELS = {
     duplicate: { text: '重复联(已去重)', cls: 'b-gray' }
 };
 let includeRoadTrip = true;
+let selectedOverviewYear = 'all';
 let selectedOverviewMonth = 'all';
 let ovMonthReceiptsCollapsed = false;
 let selectedFixedPayer = 'all';
@@ -3237,6 +3313,15 @@ function formatMonthLabel(monthStr) {
 }
 function getAllReceiptMonths() {
     return Array.from(new Set(RAW_RECEIPTS.map(r => (r.date || '').slice(0, 7)).filter(Boolean))).sort();
+}
+function getAllReceiptYears() {
+    return Array.from(new Set(getAllReceiptMonths().map(m => m.slice(0, 4)).filter(Boolean))).sort();
+}
+function getFilteredReceiptMonths(year = selectedOverviewYear) {
+    const all = getAllReceiptMonths();
+    if (!year || year === 'all')
+        return all;
+    return all.filter(m => m.startsWith(year + '-'));
 }
 function getConfiguredPayers() {
     if (typeof HOUSEHOLD_CONFIG !== 'undefined' && Array.isArray(HOUSEHOLD_CONFIG.payers) && HOUSEHOLD_CONFIG.payers.length) {
@@ -3523,6 +3608,11 @@ function initTabNavigation() {
         });
     });
     try {
+        const queryTab = new URLSearchParams(window.location.search).get('tab');
+        if (queryTab) {
+            activateTab(queryTab);
+            return;
+        }
         const savedSubTab = sessionStorage.getItem('activeDailySubTab');
         if (savedSubTab && DAILY_SUBTABS.includes(savedSubTab)) {
             activateDailySubTab(savedSubTab);
@@ -3626,9 +3716,33 @@ function initMobileTableEnhancer() {
 
 "use strict";
 // Tab 1: Overview — Dynamic Month Picker + Reconciled KPIs + Multi-Month Reconciliation Table + Charts + Top 15 + Clickable Receipts
-function initOverviewControls() {
-    const monthSet = getAllReceiptMonths().reverse();
-    const options = [{ value: 'all', label: formatMonthLabel('all') }];
+function renderOverviewYearAndMonthPickers() {
+    const years = getAllReceiptYears().reverse();
+    const yearContainer = document.getElementById('overviewYearPicker');
+    if (yearContainer) {
+        if (years.length > 0) {
+            const yearOptions = [{ value: 'all', label: '全部年份' }, ...years.map(y => ({ value: y, label: `${y}年` }))];
+            yearContainer.innerHTML =
+                '<span style="font-size:13px; font-weight:700; color:var(--text); margin-right:2px;">📆 年份：</span>' +
+                    yearOptions.map(opt => `<button class="pill-btn ${opt.value === selectedOverviewYear ? 'active' : ''}" data-year="${opt.value}">${opt.label}</button>`).join('');
+            yearContainer.querySelectorAll('.pill-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    selectedOverviewYear = btn.dataset.year || 'all';
+                    selectedOverviewMonth = 'all';
+                    renderOverviewYearAndMonthPickers();
+                    renderOverview();
+                });
+            });
+        }
+        else {
+            yearContainer.innerHTML = '';
+        }
+    }
+    const monthSet = getFilteredReceiptMonths(selectedOverviewYear).reverse();
+    const options = [{
+            value: 'all',
+            label: selectedOverviewYear === 'all' ? formatMonthLabel('all') : `${selectedOverviewYear}全年`
+        }];
     monthSet.forEach(m => {
         options.push({ value: m, label: formatMonthLabel(m) });
     });
@@ -3636,6 +3750,9 @@ function initOverviewControls() {
         selectedOverviewMonth = month;
         renderOverview();
     });
+}
+function initOverviewControls() {
+    renderOverviewYearAndMonthPickers();
     const roadTripToggle = document.getElementById('toggleRoadTrip');
     if (roadTripToggle) {
         roadTripToggle.checked = includeRoadTrip;
@@ -3899,8 +4016,14 @@ function renderDataHygieneCard() {
   `;
 }
 function renderOverview() {
-    const allMonths = getAllReceiptMonths();
-    const inMonth = (r) => selectedOverviewMonth === 'all' ? true : (r.date || '').startsWith(selectedOverviewMonth);
+    const allMonths = getFilteredReceiptMonths(selectedOverviewYear);
+    const inMonth = (r) => {
+        if (selectedOverviewMonth !== 'all')
+            return (r.date || '').startsWith(selectedOverviewMonth);
+        if (selectedOverviewYear !== 'all')
+            return (r.date || '').startsWith(selectedOverviewYear + '-');
+        return true;
+    };
     const active = RAW_RECEIPTS.filter(r => inMonth(r) &&
         (r.status === 'active' || r.status === 'cancelled_pair') &&
         (includeRoadTrip || r.scope !== 'road_trip'));
@@ -3923,7 +4046,10 @@ function renderOverview() {
     const hintEl = document.getElementById('overviewMonthHint');
     if (hintEl) {
         const scopeNote = includeRoadTrip ? '已计入旅行出游' : '已隐藏旅行出游';
-        hintEl.textContent = `${formatMonthLabel(selectedOverviewMonth)} · ${active.length} 笔有效单据（${scopeNote}）`;
+        const periodText = selectedOverviewMonth !== 'all'
+            ? formatMonthLabel(selectedOverviewMonth)
+            : (selectedOverviewYear !== 'all' ? `${selectedOverviewYear}全年` : formatMonthLabel('all'));
+        hintEl.textContent = `${periodText} · ${active.length} 笔有效单据（${scopeNote}）`;
     }
     const ledgerMonths = selectedOverviewMonth === 'all' ? allMonths : [selectedOverviewMonth];
     const sumMonthlyBaseOutflow = (monthStr) => {
@@ -4727,7 +4853,107 @@ function renderRadar() {
 
 "use strict";
 // Sub-tab 2.3: Dynamic Restock Cadence + Pet & FSA Ledger + Durable Warranty Index
+const SHOPPING_CHECKED_KEY = 'hl_shopping_checked';
+let selectedShopStore = 'all';
+function loadShoppingChecked() {
+    try {
+        const raw = localStorage.getItem(SHOPPING_CHECKED_KEY);
+        if (!raw)
+            return new Set();
+        const arr = JSON.parse(raw);
+        return Array.isArray(arr) ? new Set(arr.map(String)) : new Set();
+    }
+    catch (_) {
+        return new Set();
+    }
+}
+function saveShoppingChecked(set) {
+    try {
+        localStorage.setItem(SHOPPING_CHECKED_KEY, JSON.stringify(Array.from(set)));
+    }
+    catch (_) { }
+}
 function renderRestock() {
+    // 0. Build Quick 30-Second Pre-Grocery Checklist (whitelist SKUs × latest purchase date × cadence)
+    const latestReceiptDateStr = RAW_RECEIPTS.filter(r => r.status === 'active' && r.date)
+        .map(r => r.date)
+        .sort()
+        .slice(-1)[0] || '2026-12-31';
+    const latestRefMs = new Date(latestReceiptDateStr + 'T00:00:00').getTime();
+    const lastBuyMap = {};
+    const byZhDates = {};
+    RAW_RECEIPTS.filter(r => r.status === 'active' && r.scope === 'daily_grocery').forEach(r => {
+        (r.items || []).forEach(it => {
+            if (!(it.line_total > 0))
+                return;
+            const key = (it.product_name_zh || '').trim();
+            if (!key)
+                return;
+            if (!byZhDates[key])
+                byZhDates[key] = [];
+            byZhDates[key].push(r.date);
+        });
+    });
+    Object.entries(byZhDates).forEach(([name, rawDates]) => {
+        const dates = Array.from(new Set(rawDates)).sort();
+        let avgDays = 0;
+        if (dates.length >= 2) {
+            let sum = 0;
+            for (let i = 1; i < dates.length; i++) {
+                const d1 = new Date(dates[i - 1] + 'T00:00:00').getTime();
+                const d2 = new Date(dates[i] + 'T00:00:00').getTime();
+                sum += Math.max(1, Math.round((d2 - d1) / 86400000));
+            }
+            avgDays = Math.round(sum / (dates.length - 1));
+        }
+        lastBuyMap[name] = { lastDate: dates[dates.length - 1], avgDays, count: dates.length };
+    });
+    const whitelistSkus = (PRICE_DB && Array.isArray(PRICE_DB.skus)) ? PRICE_DB.skus : [];
+    const shopItems = whitelistSkus.map(sku => {
+        const storeShort = (sku.best_buy_store || '待选门店').split(' (')[0];
+        const matchEntry = lastBuyMap[sku.name_zh] || Object.entries(lastBuyMap).find(([k]) => k.includes(sku.name_zh.slice(0, 3)) || sku.name_zh.includes(k.slice(0, 3)))?.[1];
+        let statusText = '📋 白名单';
+        let statusCls = 'b-gray';
+        let isDue = false;
+        let lastDateStr = sku.household_actual?.date || '—';
+        if (matchEntry) {
+            lastDateStr = matchEntry.lastDate;
+            const daysSince = Math.max(0, Math.round((latestRefMs - new Date(matchEntry.lastDate + 'T00:00:00').getTime()) / 86400000));
+            if (matchEntry.avgDays > 0 && daysSince >= Math.round(matchEntry.avgDays * 0.8)) {
+                isDue = true;
+                statusText = `🔴 建议补货 (${daysSince}天前)`;
+                statusCls = 'b-red';
+            }
+            else {
+                statusText = `🟢 近期已买 (${daysSince}天前)`;
+                statusCls = 'b-green';
+            }
+        }
+        const basePrice = sku.household_actual && sku.household_actual.price !== null && sku.household_actual.price !== undefined
+            ? `$${Number(sku.household_actual.price).toFixed(2)}`
+            : (sku.market_prices && sku.market_prices.length
+                ? `$${sku.market_prices[0].price_low.toFixed(2)}–$${sku.market_prices[0].price_high.toFixed(2)}`
+                : '—');
+        return {
+            id: sku.id || sku.name_zh,
+            name: sku.name_zh,
+            store: storeShort,
+            priceText: `${basePrice} ${sku.unit || ''}`.trim(),
+            lastDate: lastDateStr,
+            statusText,
+            statusCls,
+            isDue
+        };
+    }).sort((a, b) => Number(b.isDue) - Number(a.isDue) || a.store.localeCompare(b.store));
+    const shopStores = Array.from(new Set(shopItems.map(x => x.store))).sort();
+    if (selectedShopStore !== 'all' && !shopStores.includes(selectedShopStore)) {
+        selectedShopStore = 'all';
+    }
+    const checkedSet = loadShoppingChecked();
+    const visibleShopItems = selectedShopStore === 'all'
+        ? shopItems
+        : shopItems.filter(x => x.store === selectedShopStore);
+    const dueCount = shopItems.filter(x => x.isDue && !checkedSet.has(x.id)).length;
     // 1. Dynamically compute restock cadence from recurring grocery items (>= 4 purchases)
     const itemHistory = {};
     RAW_RECEIPTS.filter(r => r.status === 'active' && r.scope === 'daily_grocery')
@@ -4844,6 +5070,43 @@ function renderRestock() {
     if (!el)
         return;
     el.innerHTML = `
+    <div class="card" id="quickShoppingCard" style="margin-bottom: 22px;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:12px;">
+        <div>
+          <h2 style="margin:0 0 4px;">🛍️ 出门买菜 30 秒速查清单（待补货 ${dueCount} 项）</h2>
+          <p class="subtitle" style="margin:0;">聚合「补货周期 + 核心白名单常态价 + 首选门店」；勾选状态自动保存在本地浏览器，站超市门口一眼看完</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="pill-btn" id="copyShoppingListBtn">📋 复制待买清单</button>
+          <button type="button" class="pill-btn" id="resetShoppingListBtn">🔄 重置勾选</button>
+        </div>
+      </div>
+      <div class="filter-bar" id="shopStoreFilterBar" style="margin-bottom:12px;">
+        <button type="button" class="pill-btn ${selectedShopStore === 'all' ? 'active' : ''}" data-shop-store="all">全部门店 (${shopItems.length})</button>
+        ${shopStores.map(s => `<button type="button" class="pill-btn ${selectedShopStore === s ? 'active' : ''}" data-shop-store="${s}">${s}</button>`).join('')}
+      </div>
+      <div class="shop-checklist">
+        ${visibleShopItems.map(it => {
+        const isChecked = checkedSet.has(it.id);
+        return `
+            <label class="shop-row ${isChecked ? 'checked' : ''}" data-shop-id="${it.id}">
+              <input type="checkbox" class="shop-check" data-shop-id="${it.id}" ${isChecked ? 'checked' : ''} />
+              <div class="shop-row-main">
+                <div class="shop-row-title">${it.name}</div>
+                <div class="shop-row-meta">
+                  <span>${it.store}</span>
+                  <span class="mono">上次 ${it.lastDate}</span>
+                  ${renderBadge(it.statusText, it.statusCls)}
+                </div>
+              </div>
+              <div class="shop-price-pill mono">${it.priceText}</div>
+            </label>
+          `;
+    }).join('') || '<div style="font-size:13px; color:var(--muted);">当前门店暂无白名单 SKU。</div>'}
+      </div>
+      <div id="shopCopyToast" style="display:none; margin-top:10px; font-size:12.5px; font-weight:600; color:var(--green);"></div>
+    </div>
+
     <div class="card">
       <h2>🔁 高频刚需补货周期表（自动按小票复购间隔测算）</h2>
       <p class="subtitle">根据历史小票真实复购日期自动计算平均补货周期，防断货、防买重</p>
@@ -4920,6 +5183,69 @@ function renderRestock() {
       </div>
     </div>
   `;
+    el.querySelectorAll('#shopStoreFilterBar .pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            selectedShopStore = btn.dataset.shopStore || 'all';
+            renderRestock();
+        });
+    });
+    el.querySelectorAll('.shop-check').forEach(cb => {
+        cb.addEventListener('change', () => {
+            const id = cb.dataset.shopId;
+            if (!id)
+                return;
+            const next = loadShoppingChecked();
+            if (cb.checked)
+                next.add(id);
+            else
+                next.delete(id);
+            saveShoppingChecked(next);
+            const row = cb.closest('.shop-row');
+            if (row)
+                row.classList.toggle('checked', cb.checked);
+        });
+    });
+    const resetBtn = document.getElementById('resetShoppingListBtn');
+    if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+            saveShoppingChecked(new Set());
+            renderRestock();
+        });
+    }
+    const copyBtn = document.getElementById('copyShoppingListBtn');
+    if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+            const currentChecked = loadShoppingChecked();
+            const pending = visibleShopItems.filter(it => !currentChecked.has(it.id));
+            const grouped = {};
+            pending.forEach(it => {
+                if (!grouped[it.store])
+                    grouped[it.store] = [];
+                grouped[it.store].push(it);
+            });
+            const text = Object.keys(grouped).length
+                ? Object.entries(grouped)
+                    .map(([st, list]) => `【${st}】\n` + list.map(x => `- [ ] ${x.name}（基准 ${x.priceText}）`).join('\n'))
+                    .join('\n\n')
+                : '所有清单项目都已勾选！';
+            const toast = document.getElementById('shopCopyToast');
+            try {
+                await navigator.clipboard.writeText(text);
+                if (toast) {
+                    toast.style.display = 'block';
+                    toast.textContent = `✅ 已复制 ${pending.length} 项待买清单到剪贴板`;
+                    setTimeout(() => { toast.style.display = 'none'; }, 2400);
+                }
+            }
+            catch (_) {
+                if (toast) {
+                    toast.style.display = 'block';
+                    toast.style.color = 'var(--amber)';
+                    toast.textContent = '浏览器剪贴板受限，请手动截图或勾选使用。';
+                }
+            }
+        });
+    }
 }
 
 
@@ -7632,6 +7958,12 @@ function initShareCenter() {
         downloadBtn.addEventListener('click', downloadSharePng);
     if (copyBtn)
         copyBtn.addEventListener('click', () => { void copySharePng(); });
+    try {
+        if (new URLSearchParams(window.location.search).get('share') === '1') {
+            openShareCenter();
+        }
+    }
+    catch (_) { }
 }
 
 

@@ -33,6 +33,14 @@ Rendered directly from the built-in 6-month synthetic Seattle demo (`2026-07` �
 
 ![Tab 3: Fixed Base, 3-Step Cost Ladder & What-If Simulator](docs/screenshots/tab3-cashflow.png)
 
+### 4. Local-First Share Center & Mobile Responsive View
+*Built-in `📤 分享中心` generates 5 types of 2× Retina PNG cards locally (with privacy masking & percent-only mode), while narrow viewports automatically turn wide tables into scannable cards with a 2×2 KPI grid.*
+
+<p>
+  <img src="docs/screenshots/share-center.png" alt="Share Center Modal with 5 Card Templates" width="66%" />
+  <img src="docs/screenshots/mobile-view.png" alt="Mobile Responsive View" width="28%" />
+</p>
+
 ---
 
 ## Why This Exists
@@ -99,6 +107,10 @@ Bank statements cannot track grocery inflation. Receipt line items can:
 - **Privacy & Ratio Controls**: Inherit or swap any of the 12 skins, export in **`3:4` (Xiaohongshu / mobile)** or **`16:9` (blog / X)**, toggle **default privacy masking** (hides city/store/payer names), or enable **percent-only mode** (hides dollar totals).
 - **Mobile-Ready Responsive UI (`<= 720px`)**: Wide record/catalog tables automatically transform into scannable **key-value cards** (hiding noisy `#` / raw-OCR columns), reconciliation/matrix tables use a **sticky first column**, KPIs collapse into a compact **2×2 grid**, and search/select controls avoid iOS Safari auto-zoom.
 
+### 7. 🛍️ 30-Second Pre-Grocery Checklist & Cross-Year Filter
+- **Quick Shopping Checklist (`Tab 2 → 🔁 补货 · 宠物 · 质保`)**: Aggregates restock cadence, whitelist everyday baseline prices, and preferred stores into a single mobile-friendly checklist with store filters, `localStorage` checkbox state, and 1-click copy-to-clipboard grouped by store.
+- **Cross-Year Filter (`Tab 1 → 📆 年份`)**: Filter multi-year ledgers (`全部年份 / 2026 / 2027 ...`) so monthly reconciliation tables stay scannable as your history grows.
+
 ---
 
 ## Quickstart
@@ -118,8 +130,9 @@ npm install
 npm run typecheck
 npm run build:demo
 
-# 3. Run deterministic $0.00 validation on demo_data/
+# 3. Run deterministic $0.00 validation & runnable Reverse Flyer Filter demo
 python3 app/scripts/core.py --demo
+python3 app/scripts/filter_flyer.py --demo
 
 # 4. Preview the interactive dashboard in your browser
 bash app/scripts/serve.sh --demo
@@ -168,6 +181,7 @@ home-ledger-harness/
 │   │   ├── core.py                  # Loader, rollup engine, $0.00 validator
 │   │   ├── build_site.py            # Auto-compiles TS & bundles standalone HTML
 │   │   ├── export_csv.py            # UTF-8-SIG CSV exporter
+│   │   ├── filter_flyer.py          # Reverse Flyer Filtering CLI (Real Deal vs Fake Sale)
 │   │   ├── generate_demo_data.py    # Deterministic 6-month synthetic generator
 │   │   └── serve.sh                 # Local HTTP server with auto-reload
 │   └── web/

@@ -29,7 +29,107 @@ interface WarrantyRow {
   badge: string;
 }
 
+const SHOPPING_CHECKED_KEY = 'hl_shopping_checked';
+let selectedShopStore: string = 'all';
+
+function loadShoppingChecked(): Set<string> {
+  try {
+    const raw = localStorage.getItem(SHOPPING_CHECKED_KEY);
+    if (!raw) return new Set();
+    const arr = JSON.parse(raw);
+    return Array.isArray(arr) ? new Set(arr.map(String)) : new Set();
+  } catch (_) {
+    return new Set();
+  }
+}
+
+function saveShoppingChecked(set: Set<string>): void {
+  try {
+    localStorage.setItem(SHOPPING_CHECKED_KEY, JSON.stringify(Array.from(set)));
+  } catch (_) {}
+}
+
 function renderRestock(): void {
+  // 0. Build Quick 30-Second Pre-Grocery Checklist (whitelist SKUs × latest purchase date × cadence)
+  const latestReceiptDateStr = RAW_RECEIPTS.filter(r => r.status === 'active' && r.date)
+    .map(r => r.date)
+    .sort()
+    .slice(-1)[0] || '2026-12-31';
+  const latestRefMs = new Date(latestReceiptDateStr + 'T00:00:00').getTime();
+
+  const lastBuyMap: Record<string, { lastDate: string; avgDays: number; count: number }> = {};
+  const byZhDates: Record<string, string[]> = {};
+  RAW_RECEIPTS.filter(r => r.status === 'active' && r.scope === 'daily_grocery').forEach(r => {
+    (r.items || []).forEach(it => {
+      if (!(it.line_total > 0)) return;
+      const key = (it.product_name_zh || '').trim();
+      if (!key) return;
+      if (!byZhDates[key]) byZhDates[key] = [];
+      byZhDates[key].push(r.date);
+    });
+  });
+  Object.entries(byZhDates).forEach(([name, rawDates]) => {
+    const dates = Array.from(new Set(rawDates)).sort();
+    let avgDays = 0;
+    if (dates.length >= 2) {
+      let sum = 0;
+      for (let i = 1; i < dates.length; i++) {
+        const d1 = new Date(dates[i - 1] + 'T00:00:00').getTime();
+        const d2 = new Date(dates[i] + 'T00:00:00').getTime();
+        sum += Math.max(1, Math.round((d2 - d1) / 86400000));
+      }
+      avgDays = Math.round(sum / (dates.length - 1));
+    }
+    lastBuyMap[name] = { lastDate: dates[dates.length - 1], avgDays, count: dates.length };
+  });
+
+  const whitelistSkus = (PRICE_DB && Array.isArray(PRICE_DB.skus)) ? PRICE_DB.skus : [];
+  const shopItems = whitelistSkus.map(sku => {
+    const storeShort = (sku.best_buy_store || '待选门店').split(' (')[0];
+    const matchEntry = lastBuyMap[sku.name_zh] || Object.entries(lastBuyMap).find(([k]) => k.includes(sku.name_zh.slice(0, 3)) || sku.name_zh.includes(k.slice(0, 3)))?.[1];
+    let statusText = '📋 白名单';
+    let statusCls = 'b-gray';
+    let isDue = false;
+    let lastDateStr = sku.household_actual?.date || '—';
+    if (matchEntry) {
+      lastDateStr = matchEntry.lastDate;
+      const daysSince = Math.max(0, Math.round((latestRefMs - new Date(matchEntry.lastDate + 'T00:00:00').getTime()) / 86400000));
+      if (matchEntry.avgDays > 0 && daysSince >= Math.round(matchEntry.avgDays * 0.8)) {
+        isDue = true;
+        statusText = `🔴 建议补货 (${daysSince}天前)`;
+        statusCls = 'b-red';
+      } else {
+        statusText = `🟢 近期已买 (${daysSince}天前)`;
+        statusCls = 'b-green';
+      }
+    }
+    const basePrice = sku.household_actual && sku.household_actual.price !== null && sku.household_actual.price !== undefined
+      ? `$${Number(sku.household_actual.price).toFixed(2)}`
+      : (sku.market_prices && sku.market_prices.length
+        ? `$${sku.market_prices[0].price_low.toFixed(2)}–$${sku.market_prices[0].price_high.toFixed(2)}`
+        : '—');
+    return {
+      id: sku.id || sku.name_zh,
+      name: sku.name_zh,
+      store: storeShort,
+      priceText: `${basePrice} ${sku.unit || ''}`.trim(),
+      lastDate: lastDateStr,
+      statusText,
+      statusCls,
+      isDue
+    };
+  }).sort((a, b) => Number(b.isDue) - Number(a.isDue) || a.store.localeCompare(b.store));
+
+  const shopStores = Array.from(new Set(shopItems.map(x => x.store))).sort();
+  if (selectedShopStore !== 'all' && !shopStores.includes(selectedShopStore)) {
+    selectedShopStore = 'all';
+  }
+  const checkedSet = loadShoppingChecked();
+  const visibleShopItems = selectedShopStore === 'all'
+    ? shopItems
+    : shopItems.filter(x => x.store === selectedShopStore);
+  const dueCount = shopItems.filter(x => x.isDue && !checkedSet.has(x.id)).length;
+
   // 1. Dynamically compute restock cadence from recurring grocery items (>= 4 purchases)
   const itemHistory: Record<string, RestockHistoryGroup> = {};
   RAW_RECEIPTS.filter(r => r.status === 'active' && r.scope === 'daily_grocery')
@@ -145,6 +245,43 @@ function renderRestock(): void {
   const el = document.getElementById('tab-restock');
   if (!el) return;
   el.innerHTML = `
+    <div class="card" id="quickShoppingCard" style="margin-bottom: 22px;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:12px;">
+        <div>
+          <h2 style="margin:0 0 4px;">🛍️ 出门买菜 30 秒速查清单（待补货 ${dueCount} 项）</h2>
+          <p class="subtitle" style="margin:0;">聚合「补货周期 + 核心白名单常态价 + 首选门店」；勾选状态自动保存在本地浏览器，站超市门口一眼看完</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="pill-btn" id="copyShoppingListBtn">📋 复制待买清单</button>
+          <button type="button" class="pill-btn" id="resetShoppingListBtn">🔄 重置勾选</button>
+        </div>
+      </div>
+      <div class="filter-bar" id="shopStoreFilterBar" style="margin-bottom:12px;">
+        <button type="button" class="pill-btn ${selectedShopStore === 'all' ? 'active' : ''}" data-shop-store="all">全部门店 (${shopItems.length})</button>
+        ${shopStores.map(s => `<button type="button" class="pill-btn ${selectedShopStore === s ? 'active' : ''}" data-shop-store="${s}">${s}</button>`).join('')}
+      </div>
+      <div class="shop-checklist">
+        ${visibleShopItems.map(it => {
+          const isChecked = checkedSet.has(it.id);
+          return `
+            <label class="shop-row ${isChecked ? 'checked' : ''}" data-shop-id="${it.id}">
+              <input type="checkbox" class="shop-check" data-shop-id="${it.id}" ${isChecked ? 'checked' : ''} />
+              <div class="shop-row-main">
+                <div class="shop-row-title">${it.name}</div>
+                <div class="shop-row-meta">
+                  <span>${it.store}</span>
+                  <span class="mono">上次 ${it.lastDate}</span>
+                  ${renderBadge(it.statusText, it.statusCls)}
+                </div>
+              </div>
+              <div class="shop-price-pill mono">${it.priceText}</div>
+            </label>
+          `;
+        }).join('') || '<div style="font-size:13px; color:var(--muted);">当前门店暂无白名单 SKU。</div>'}
+      </div>
+      <div id="shopCopyToast" style="display:none; margin-top:10px; font-size:12.5px; font-weight:600; color:var(--green);"></div>
+    </div>
+
     <div class="card">
       <h2>🔁 高频刚需补货周期表（自动按小票复购间隔测算）</h2>
       <p class="subtitle">根据历史小票真实复购日期自动计算平均补货周期，防断货、防买重</p>
@@ -221,4 +358,65 @@ function renderRestock(): void {
       </div>
     </div>
   `;
+
+  el.querySelectorAll<HTMLElement>('#shopStoreFilterBar .pill-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      selectedShopStore = btn.dataset.shopStore || 'all';
+      renderRestock();
+    });
+  });
+
+  el.querySelectorAll<HTMLInputElement>('.shop-check').forEach(cb => {
+    cb.addEventListener('change', () => {
+      const id = cb.dataset.shopId;
+      if (!id) return;
+      const next = loadShoppingChecked();
+      if (cb.checked) next.add(id);
+      else next.delete(id);
+      saveShoppingChecked(next);
+      const row = cb.closest('.shop-row');
+      if (row) row.classList.toggle('checked', cb.checked);
+    });
+  });
+
+  const resetBtn = document.getElementById('resetShoppingListBtn');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      saveShoppingChecked(new Set());
+      renderRestock();
+    });
+  }
+
+  const copyBtn = document.getElementById('copyShoppingListBtn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      const currentChecked = loadShoppingChecked();
+      const pending = visibleShopItems.filter(it => !currentChecked.has(it.id));
+      const grouped: Record<string, typeof pending> = {};
+      pending.forEach(it => {
+        if (!grouped[it.store]) grouped[it.store] = [];
+        grouped[it.store].push(it);
+      });
+      const text = Object.keys(grouped).length
+        ? Object.entries(grouped)
+          .map(([st, list]) => `【${st}】\n` + list.map(x => `- [ ] ${x.name}（基准 ${x.priceText}）`).join('\n'))
+          .join('\n\n')
+        : '所有清单项目都已勾选！';
+      const toast = document.getElementById('shopCopyToast');
+      try {
+        await navigator.clipboard.writeText(text);
+        if (toast) {
+          toast.style.display = 'block';
+          toast.textContent = `✅ 已复制 ${pending.length} 项待买清单到剪贴板`;
+          setTimeout(() => { toast.style.display = 'none'; }, 2400);
+        }
+      } catch (_) {
+        if (toast) {
+          toast.style.display = 'block';
+          toast.style.color = 'var(--amber)';
+          toast.textContent = '浏览器剪贴板受限，请手动截图或勾选使用。';
+        }
+      }
+    });
+  }
 }

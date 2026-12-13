@@ -202,7 +202,10 @@ def build_site(
   <section id="tab-overview" class="tab-panel active">
     <div class="card" style="padding: 16px 22px; margin-bottom: 22px;">
       <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
-        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;" id="overviewMonthPicker"></div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;" id="overviewYearPicker"></div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;" id="overviewMonthPicker"></div>
+        </div>
         <div id="overviewMonthHint" class="mono" style="font-size:12.5px;">全周期汇总</div>
       </div>
     </div>
