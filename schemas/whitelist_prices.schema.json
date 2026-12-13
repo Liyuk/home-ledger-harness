@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://liyuk.github.io/home-ledger-harness/schemas/whitelist_prices.schema.json",
+  "title": "Proven Whitelist Prices",
+  "description": "Household's proven repeat-buy grocery SKUs and normal everyday prices across local stores for Reverse Flyer Filtering.",
+  "type": "object",
+  "required": ["active_month", "household_principles", "snapshots"],
+  "properties": {
+    "active_month": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}$"
+    },
+    "region": { "type": "string" },
+    "household_principles": {
+      "type": "object",
+      "required": ["food_waste_rate", "chase_weekly_deals", "buying_strategy"],
+      "properties": {
+        "food_waste_rate": { "type": "string" },
+        "chase_weekly_deals": { "type": "boolean" },
+        "buying_strategy": { "type": "string" }
+      }
+    },
+    "cross_store_comparisons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["cat", "item", "best", "alt", "note"],
+        "properties": {
+          "cat": { "type": "string" },
+          "item": { "type": "string" },
+          "best": { "type": "string" },
+          "alt": { "type": "string" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "snapshots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["month", "skus"],
+        "properties": {
+          "month": { "type": "string", "pattern": "^\\d{4}-\\d{2}$" },
+          "skus": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "category", "name_zh", "name_en", "unit", "best_buy_store", "saving_tip", "market_prices"],
+              "properties": {
+                "id": { "type": "string" },
+                "category": { "type": "string" },
+                "name_zh": { "type": "string" },
+                "name_en": { "type": "string" },
+                "unit": { "type": "string" },
+                "household_actual": {
+                  "type": ["object", "null"],
+                  "properties": {
+                    "store": { "type": "string" },
+                    "price": { "type": ["number", "null"] },
+                    "date": { "type": "string" },
+                    "note": { "type": "string" }
+                  }
+                },
+                "market_prices": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["store", "price_low", "price_high"],
+                    "properties": {
+                      "store": { "type": "string" },
+                      "price_low": { "type": "number" },
+                      "price_high": { "type": "number" },
+                      "note": { "type": "string" }
+                    }
+                  }
+                },
+                "best_buy_store": { "type": "string" },
+                "saving_tip": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

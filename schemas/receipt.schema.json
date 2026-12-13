@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://liyuk.github.io/home-ledger-harness/schemas/receipt.schema.json",
+  "title": "Monthly Receipts File",
+  "description": "Schema for data/receipts/YYYY-MM.json containing parsed household receipts with strict $0.00 reconciliation.",
+  "type": "object",
+  "required": ["month", "receipts"],
+  "properties": {
+    "month": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}$",
+      "description": "Month key matching the filename YYYY-MM.json"
+    },
+    "receipts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "image_file",
+          "status",
+          "scope",
+          "receipt_type",
+          "date",
+          "time",
+          "store_std",
+          "store_name",
+          "store_address_or_city",
+          "subtotal",
+          "tax",
+          "tip",
+          "total",
+          "total_savings",
+          "payment_method",
+          "notes",
+          "items"
+        ],
+        "properties": {
+          "image_file": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Unique receipt source identifier (e.g. DEMO_202607_01.jpg)"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["active", "cancelled_pair", "duplicate_merged", "special_excluded"]
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "daily_grocery",
+              "daily_household",
+              "daily_dining",
+              "road_trip",
+              "special_refund_or_zero",
+              "duplicate"
+            ]
+          },
+          "receipt_type": {
+            "type": "string",
+            "enum": [
+              "grocery",
+              "household",
+              "household_retail",
+              "dining",
+              "pet",
+              "pharmacy",
+              "travel_rental",
+              "gas",
+              "entertainment",
+              "service",
+              "gift",
+              "verbal_note",
+              "other"
+            ]
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "time": {
+            "type": "string",
+            "description": "24-hour HH:MM or HH:MM:SS local timestamp"
+          },
+          "store_std": {
+            "type": "string",
+            "description": "Canonical store name normalized via household_config.json"
+          },
+          "store_name": {
+            "type": "string",
+            "description": "Raw store name as printed on the receipt"
+          },
+          "store_address_or_city": {
+            "type": "string"
+          },
+          "subtotal": {
+            "type": "number"
+          },
+          "tax": {
+            "type": "number"
+          },
+          "tip": {
+            "type": "number"
+          },
+          "total": {
+            "type": "number",
+            "description": "Must satisfy round(sum(items.line_total) + tax + tip, 2) == round(total, 2)"
+          },
+          "total_savings": {
+            "type": "number",
+            "minimum": 0
+          },
+          "payment_method": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "category",
+                "product_name_zh",
+                "product_name_en",
+                "raw_name",
+                "quantity",
+                "weight_lb",
+                "unit_price",
+                "unit_type",
+                "line_total",
+                "discount"
+              ],
+              "properties": {
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "肉禽",
+                    "海鲜",
+                    "蔬菜",
+                    "水果",
+                    "蛋奶豆制品",
+                    "主食粮油调味",
+                    "熟食速食冷冻",
+                    "零食饮料烘焙",
+                    "日用家居个护",
+                    "服饰鞋包",
+                    "理发美容",
+                    "餐饮外卖",
+                    "加油租车出行",
+                    "车辆保养停车",
+                    "育儿与教育",
+                    "医疗与药房",
+                    "玩乐票务",
+                    "宠物用品医疗",
+                    "人情送礼",
+                    "税费押金袋子",
+                    "其他"
+                  ]
+                },
+                "product_name_zh": { "type": "string" },
+                "product_name_en": { "type": "string" },
+                "raw_name": { "type": "string" },
+                "quantity": { "type": "number" },
+                "weight_lb": { "type": "number", "minimum": 0 },
+                "unit_price": { "type": "number" },
+                "unit_type": { "type": "string" },
+                "line_total": { "type": "number" },
+                "discount": { "type": "number", "minimum": 0 }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

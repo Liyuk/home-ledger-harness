@@ -1,0 +1,14 @@
+{
+  "name": "home-ledger-harness",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local-First, AI-Harness-Native Household Ledger & SKU-Level Grocery Price Radar",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build:web": "tsc",
+    "build:demo": "tsc && python3 app/scripts/build_site.py --demo"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2"
+  }
+}

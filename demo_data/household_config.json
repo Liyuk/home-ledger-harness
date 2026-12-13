@@ -1,0 +1,249 @@
+{
+  "household_name": "Jordan & Taylor · Family of 3 (Seattle Synthetic Demo)",
+  "site_title": "家庭账单与超市比价雷达 · Home Ledger Harness",
+  "region": "Seattle / Eastside, WA (Synthetic Demo · 2 Adults + 1 Toddler + 1 Pet + 2 Cars)",
+  "currency": "USD",
+  "is_demo": true,
+  "durable_big_item_threshold_usd": 95,
+  "payers": [
+    {
+      "id": "Jordan",
+      "label": "Jordan",
+      "icon": "👤",
+      "badge_class": "b-purple",
+      "role_note": "承担2B2B公寓整租 ($2,850)、主力混动SUV车贷 ($460)、光纤宽带 ($75)、云/音乐/开发订阅 ($48) 及双车年审牌照摊销（日常超市/育儿/加油交替刷卡）"
+    },
+    {
+      "id": "Taylor",
+      "label": "Taylor",
+      "icon": "👥",
+      "badge_class": "b-green",
+      "role_note": "承担3岁幼儿托幼 ($1,550)、全家医保 ($340)、通勤车贷 ($265)、水电垃圾 ($145)、健身流媒体 ($98)、双车半年保费及双线手机套餐"
+    }
+  ],
+  "data_sources": {
+    "import_credit_card_statements": false,
+    "primary_inputs": [
+      "receipt_photos",
+      "base_costs_json",
+      "whitelist_prices_json"
+    ]
+  },
+  "household_principles": {
+    "food_waste_rate": "<5%",
+    "chase_weekly_deals": false,
+    "buying_strategy": "Proven Whitelist + Reverse Flyer Filtering"
+  },
+  "category_taxonomy": {
+    "base_cost_categories": {
+      "housing": "住房租金",
+      "childcare": "托幼早教",
+      "insurance": "家庭医疗保险",
+      "auto": "车辆出行",
+      "utilities": "水电能源",
+      "telecom": "宽带通讯",
+      "subscription": "数字与内容订阅",
+      "fitness": "健身运动",
+      "pet": "宠物耗材"
+    },
+    "receipt_types": [
+      "grocery",
+      "household",
+      "household_retail",
+      "dining",
+      "pet",
+      "pharmacy",
+      "travel_rental",
+      "gas",
+      "entertainment",
+      "service",
+      "gift",
+      "verbal_note",
+      "other"
+    ],
+    "item_categories": [
+      "肉禽",
+      "海鲜",
+      "蔬菜",
+      "水果",
+      "蛋奶豆制品",
+      "主食粮油调味",
+      "熟食速食冷冻",
+      "零食饮料烘焙",
+      "日用家居个护",
+      "服饰鞋包",
+      "理发美容",
+      "餐饮外卖",
+      "加油租车出行",
+      "车辆保养停车",
+      "育儿与教育",
+      "医疗与药房",
+      "玩乐票务",
+      "宠物用品医疗",
+      "人情送礼",
+      "税费押金袋子",
+      "其他"
+    ]
+  },
+  "evening_clearance_store_keyword": "",
+  "store_normalization_aliases": [
+    {
+      "canonical": "Costco Gas (Seattle)",
+      "all_tokens": [
+        "costco",
+        "gas"
+      ]
+    },
+    {
+      "canonical": "Costco (Seattle)",
+      "match": "costco"
+    },
+    {
+      "canonical": "Shell (Ballard)",
+      "all_tokens": [
+        "shell",
+        "ballard"
+      ]
+    },
+    {
+      "canonical": "Chevron (Fremont)",
+      "all_tokens": [
+        "chevron",
+        "fremont"
+      ]
+    },
+    {
+      "canonical": "Trader Joe's (Ballard)",
+      "match": "trader joe"
+    },
+    {
+      "canonical": "Uwajimaya (Seattle)",
+      "match": "uwajimaya"
+    },
+    {
+      "canonical": "QFC / Kroger",
+      "any_tokens": [
+        "qfc",
+        "kroger"
+      ]
+    },
+    {
+      "canonical": "PCC Community Markets",
+      "match": "pcc"
+    },
+    {
+      "canonical": "REI (Seattle Flagship)",
+      "match": "rei"
+    },
+    {
+      "canonical": "Target",
+      "match": "target"
+    },
+    {
+      "canonical": "Mud Bay (Pet)",
+      "match": "mud bay"
+    },
+    {
+      "canonical": "CVS Pharmacy",
+      "match": "cvs"
+    },
+    {
+      "canonical": "Bartell Drugs",
+      "match": "bartell"
+    },
+    {
+      "canonical": "Alaska Airlines",
+      "match": "alaska air"
+    },
+    {
+      "canonical": "Woodland Park Zoo",
+      "match": "woodland park zoo"
+    },
+    {
+      "canonical": "Museum of Flight",
+      "match": "museum of flight"
+    },
+    {
+      "canonical": "Olympic National Park",
+      "match": "olympic natl park"
+    },
+    {
+      "canonical": "Vancouver Aquarium",
+      "match": "vancouver aquarium"
+    },
+    {
+      "canonical": "Phoenix Zoo & Botanical",
+      "any_tokens": [
+        "phoenix zoo",
+        "desert botanical"
+      ]
+    },
+    {
+      "canonical": "WA State Ferries",
+      "any_tokens": [
+        "wsdot",
+        "ferry"
+      ]
+    },
+    {
+      "canonical": "Ballard Barber & Salon",
+      "match": "ballard barber"
+    },
+    {
+      "canonical": "Seattle Auto Care",
+      "match": "seattle auto care"
+    },
+    {
+      "canonical": "Bellevue Swim School",
+      "match": "bellevue swim"
+    },
+    {
+      "canonical": "Ballard Vet Clinic",
+      "any_tokens": [
+        "ballard vet",
+        "ballard animal hospital"
+      ]
+    },
+    {
+      "canonical": "Nordstrom Rack",
+      "match": "nordstrom rack"
+    }
+  ],
+  "store_memberships": [
+    {
+      "store": "Costco (Seattle)",
+      "status": "Gold Star 家庭会员（大包装刚需核心）",
+      "fee_badge": "$65 / 年",
+      "fee_badge_cls": "b-blue",
+      "tip": "锁定有机鸡蛋、野生红三文鱼、去骨鸡腿肉、华州蜜脆苹果与卷纸等大包装刚需"
+    },
+    {
+      "store": "Trader Joe's (Ballard)",
+      "status": "无会员体系（全员统一常态低价）",
+      "fee_badge": "无需操作",
+      "fee_badge_cls": "b-gray",
+      "tip": "小份有机胡萝卜、牛油果、按根买香蕉、全脂鲜奶与冷冻快手菜，零浪费补货首选"
+    },
+    {
+      "store": "Uwajimaya (Seattle)",
+      "status": "免费积分卡（结账扫码累计）",
+      "fee_badge": "免费积分",
+      "fee_badge_cls": "b-green",
+      "tip": "上海青苗、带皮五花肉、超嫩豆腐、亚洲面食与调味品绝对主力"
+    },
+    {
+      "store": "QFC / Kroger",
+      "status": "免费 Advantage 会员（数字优惠券 + 油费积分）",
+      "fee_badge": "免费积分",
+      "fee_badge_cls": "b-green",
+      "tip": "10 月后从主力降级为顺路补缺站，仅在数字券叠加时购买应季蔬果"
+    },
+    {
+      "store": "PCC Community Markets",
+      "status": "社区有机超市（按需顺路购入）",
+      "fee_badge": "按需消费",
+      "fee_badge_cls": "b-gray",
+      "tip": "单价较高，10 月优化动线后仅在本地应季浆果或手工烘焙促销时偶尔购入"
+    }
+  ]
+}

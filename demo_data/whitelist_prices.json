@@ -1,0 +1,729 @@
+{
+  "active_month": "2026-12",
+  "region": "Seattle / Bellevue, WA (Synthetic Demo)",
+  "household_principles": {
+    "food_waste_rate": "<5%",
+    "chase_weekly_deals": false,
+    "buying_strategy": "Proven Whitelist + Reverse Flyer Filtering"
+  },
+  "cross_store_comparisons": [
+    {
+      "cat": "肉禽海鲜",
+      "item": "野生红三文鱼",
+      "best": "Costco (Seattle)：$11.99–$15.49/lb",
+      "alt": "PCC：$18.99–$21.99/lb",
+      "note": "Costco 便宜 25%–35%，7–8 月盛产期最低。"
+    },
+    {
+      "cat": "肉禽海鲜",
+      "item": "去骨鸡腿肉",
+      "best": "Costco (Seattle)：$3.29–$3.59/lb",
+      "alt": "QFC：$4.49–$5.49/lb",
+      "note": "自带独立小包，按顿取用零浪费。"
+    },
+    {
+      "cat": "水果",
+      "item": "华州蜜脆苹果",
+      "best": "QFC / Costco 产季：$1.39–$1.59/lb",
+      "alt": "夏季 / PCC：$2.89–$3.99/lb",
+      "note": "10 月华州丰收季直降近 50%，秋冬水果首选。"
+    },
+    {
+      "cat": "蔬菜",
+      "item": "有机胡萝卜",
+      "best": "Trader Joe's (Ballard)：1lb $0.99",
+      "alt": "PCC：1lb $1.99",
+      "note": "TJ's 6 个月铁稳 $0.99，无脑购入。"
+    },
+    {
+      "cat": "蛋奶豆制品",
+      "item": "有机散养鸡蛋",
+      "best": "Costco (Seattle)：24 枚 $8.99 ($4.50/打)",
+      "alt": "PCC：12 枚 $7.49",
+      "note": "仅此一项切换到 Costco 每月即可省 ~$12。"
+    },
+    {
+      "cat": "蛋奶豆制品",
+      "item": "超嫩有机豆腐",
+      "best": "Uwajimaya：$1.59–$1.79/盒",
+      "alt": "PCC：$2.99/盒",
+      "note": "Uwajimaya 价格常年稳定，顺路必带。"
+    },
+    {
+      "cat": "烘焙主食",
+      "item": "酸种吐司面包",
+      "best": "Trader Joe's：$3.79/条",
+      "alt": "PCC 本地烘焙：$6.99/条",
+      "note": "工作日早餐选 TJ's，周末偶尔去 Pike Place 改善口味。"
+    }
+  ],
+  "snapshots": [
+    {
+      "month": "2026-12",
+      "skus": [
+        {
+          "id": "sockeye_salmon",
+          "category": "肉禽海鲜",
+          "name_zh": "野生红三文鱼排",
+          "name_en": "Wild Pacific Sockeye Salmon Fillet",
+          "unit": "$/lb",
+          "household_actual": {
+            "store": "Costco (Seattle)",
+            "price": 15.49,
+            "date": "2026-12-19",
+            "note": "夏低($11.99)冬高($15.49)"
+          },
+          "market_prices": [
+            {
+              "store": "Costco (Seattle)",
+              "price_low": 11.99,
+              "price_high": 15.49,
+              "note": "7–8月盛产期抄底"
+            },
+            {
+              "store": "QFC / Kroger",
+              "price_low": 14.99,
+              "price_high": 17.99,
+              "note": "常规鲜切"
+            },
+            {
+              "store": "PCC Community Markets",
+              "price_low": 18.99,
+              "price_high": 21.99,
+              "note": "本地野生"
+            }
+          ],
+          "best_buy_store": "Costco (Seattle)",
+          "saving_tip": "太平洋西北 7–8 月捕捞旺季低至 $11.99/lb，冬季涨至 $15.49/lb；旺季可多买分装冷冻。"
+        },
+        {
+          "id": "chicken_thighs",
+          "category": "肉禽海鲜",
+          "name_zh": "去骨去皮鸡腿肉",
+          "name_en": "Boneless Skinless Chicken Thighs",
+          "unit": "$/lb",
+          "household_actual": {
+            "store": "Costco (Seattle)",
+            "price": 3.39,
+            "date": "2026-12-14",
+            "note": "独立分包极好存"
+          },
+          "market_prices": [
+            {
+              "store": "Costco (Seattle)",
+              "price_low": 3.29,
+              "price_high": 3.59,
+              "note": "家庭分包"
+            },
+            {
+              "store": "Trader Joe's (Ballard)",
+              "price_low": 3.99,
+              "price_high": 4.49,
+              "note": "小盒"
+            },
+            {
+              "store": "QFC / Kroger",
+              "price_low": 4.29,
+              "price_high": 5.49,
+              "note": "常规价"
+            }
+          ],
+          "best_buy_store": "Costco (Seattle)",
+          "saving_tip": "比普通超市便宜 25%–35%，自带真空小包按顿解冻不浪费。"
+        },
+        {
+          "id": "pork_belly",
+          "category": "肉禽海鲜",
+          "name_zh": "带皮五花肉",
+          "name_en": "Skin-On Pork Belly",
+          "unit": "$/lb",
+          "household_actual": {
+            "store": "Uwajimaya (Seattle)",
+            "price": 5.49,
+            "date": "2026-12-21",
+            "note": "分层均匀"
+          },
+          "market_prices": [
+            {
+              "store": "Uwajimaya (Seattle)",
+              "price_low": 5.19,
+              "price_high": 5.79,
+              "note": "常态带皮"
+            },
+            {
+              "store": "Costco (Seattle)",
+              "price_low": 4.49,
+              "price_high": 4.99,
+              "note": "无皮大条"
+            }
+          ],
+          "best_buy_store": "Uwajimaya (Seattle)",
+          "saving_tip": "红烧肉与卤肉需带皮选 Uwajimaya；烤五花肉片可选 Costco 大包装。"
+        },
+        {
+          "id": "ground_beef",
+          "category": "肉禽海鲜",
+          "name_zh": "草饲瘦牛肉馅 (88/12)",
+          "name_en": "Grass-Fed Ground Beef 88/12",
+          "unit": "$/lb",
+          "household_actual": {
+            "store": "Costco (Seattle)",
+            "price": 6.49,
+            "date": "2026-12-05",
+            "note": "3连包 4lb"
+          },
+          "market_prices": [
+            {
+              "store": "Costco (Seattle)",
+              "price_low": 6.29,
+              "price_high": 6.69,
+              "note": "有机草饲"
+            },
+            {
+              "store": "PCC Community Markets",
+              "price_low": 8.99,
+              "price_high": 9.99,
+              "note": "本地牧场"
+            }
+          ],
+          "best_buy_store": "Costco (Seattle)",
+          "saving_tip": "做肉酱意面和汉堡肉饼主力蛋白，Costco 单价低近 $3/lb。"
+        },
+        {
+          "id": "frozen_shrimp",
+          "category": "肉禽海鲜",
+          "name_zh": "去壳大虾仁 (2lb)",
+          "name_en": "Raw Tail-Off Peeled Shrimp 2lb",
+          "unit": "$/袋",
+          "household_actual": {
+            "store": "Costco (Seattle)",
+            "price": 15.99,
+            "date": "2026-11-22",
+            "note": "偶有 -$3 立减"
+          },
+          "market_prices": [
+            {
+              "store": "Costco (Seattle)",
+              "price_low": 14.99,
+              "price_high": 16.99,
+              "note": "2lb大袋"
+            },
+            {
+              "store": "Trader Joe's (Ballard)",
+              "price_low": 8.99,
+              "price_high": 9.99,
+              "note": "1lb小袋"
+            }
+          ],
+          "best_buy_store": "Costco (Seattle)",
+          "saving_tip": "折合 ~$8/lb，工作日 15 分钟快手菜必备蛋白。"
+        },
+        {
+          "id": "baby_bok_choy",
+          "category": "蔬菜",
+          "name_zh": "上海青苗",
+          "name_en": "Shanghai Baby Bok Choy",
+          "unit": "$/lb",
+          "household_actual": {
+            "store": "Uwajimaya (Seattle)",
+            "price": 2.55,
+            "date": "2026-12-21",
+            "note": "冬季小涨至$2.55"
+          },
+          "market_prices": [
+            {
+              "store": "Uwajimaya (Seattle)",
+              "price_low": 1.69,
+              "price_high": 2.65,
+              "note": "夏低冬高"
+            },
+            {
+              "store": "QFC / Kroger",
+              "price_low": 2.79,
+              "price_high": 3.49,
+              "note": "货源较少"
+            }
+          ],
+          "best_buy_store": "Uwajimaya (Seattle)",
+          "saving_tip": "冬季叶菜上涨约 50% 时可搭配西兰花与胡萝卜平衡蔬菜预算。"
+        },
+        {
+          "id": "broccoli_crowns",
+          "category": "蔬菜",
+          "name_zh": "西兰花皇冠",
+          "name_en": "Fresh Broccoli Crowns",
+          "unit": "$/lb",
+          "household_actual": {
+            "store": "QFC / Kroger",
+            "price": 1.99,
+            "date": "2026-12-10",
+            "note": "全年较稳"
+          },
+          "market_prices": [
+            {
+              "store": "QFC / Kroger",
+              "price_low": 1.79,
+              "price_high": 2.29,
+              "note": "散装称重"
+            },
+            {
+              "store": "PCC Community Markets",
+              "price_low": 2.99,
+              "price_high": 3.49,
+              "note": "有机"
+            }
+          ],
+          "best_buy_store": "QFC / Kroger",
+          "saving_tip": "全年价差温和，清炒或空气炸锅烤西兰花零损耗。"
+        },
+        {
+          "id": "organic_carrots",
+          "category": "蔬菜",
+          "name_zh": "有机整根胡萝卜 (1lb)",
+          "name_en": "Organic Carrots 1lb Bag",
+          "unit": "$/袋",
+          "household_actual": {
+            "store": "Trader Joe's (Ballard)",
+            "price": 0.99,
+            "date": "2026-12-18",
+            "note": "6个月铁稳$0.99"
+          },
+          "market_prices": [
+            {
+              "store": "Trader Joe's (Ballard)",
+              "price_low": 0.99,
+              "price_high": 0.99,
+              "note": "性价比天花板"
+            },
+            {
+              "store": "PCC Community Markets",
+              "price_low": 1.89,
+              "price_high": 2.29,
+              "note": "1lb"
+            }
+          ],
+          "best_buy_store": "Trader Joe's (Ballard)",
+          "saving_tip": "Ballard TJ's 常年 $0.99 不涨价，炖菜沙拉百搭。"
+        },
+        {
+          "id": "yukon_potatoes",
+          "category": "蔬菜",
+          "name_zh": "黄金土豆 (10lb)",
+          "name_en": "Yukon Gold Potatoes 10lb",
+          "unit": "$/袋",
+          "household_actual": {
+            "store": "Costco (Seattle)",
+            "price": 6.29,
+            "date": "2026-11-22",
+            "note": "$0.63/lb"
+          },
+          "market_prices": [
+            {
+              "store": "Costco (Seattle)",
+              "price_low": 5.99,
+              "price_high": 6.49,
+              "note": "10lb大袋"
+            },
+            {
+              "store": "QFC / Kroger",
+              "price_low": 1.49,
+              "price_high": 1.79,
+              "note": "散装$/lb"
+            }
+          ],
+          "best_buy_store": "Costco (Seattle)",
+          "saving_tip": "单价不到散装一半，阴凉处存放 2–3 周轻松吃完。"
+        },
+        {
+          "id": "shiitake_mushrooms",
+          "category": "蔬菜",
+          "name_zh": "鲜香菇",
+          "name_en": "Fresh Shiitake Mushrooms",
+          "unit": "$/lb",
+          "household_actual": {
+            "store": "Uwajimaya (Seattle)",
+            "price": 5.29,
+            "date": "2026-12-21",
+            "note": "伞厚味浓"
+          },
+          "market_prices": [
+            {
+              "store": "Uwajimaya (Seattle)",
+              "price_low": 4.89,
+              "price_high": 5.49,
+              "note": "散装按需"
+            },
+            {
+              "store": "PCC Community Markets",
+              "price_low": 8.99,
+              "price_high": 10.99,
+              "note": "本地有机"
+            }
+          ],
+          "best_buy_store": "Uwajimaya (Seattle)",
+          "saving_tip": "Uwajimaya 散装拿 0.6–0.9 lb 刚好炒两顿，比盒装省 40%。"
+        },
+        {
+          "id": "honeycrisp_apples",
+          "category": "水果",
+          "name_zh": "华州蜜脆苹果",
+          "name_en": "Washington Honeycrisp Apples",
+          "unit": "$/lb",
+          "household_actual": {
+            "store": "QFC / Kroger",
+            "price": 1.55,
+            "date": "2026-12-10",
+            "note": "10月丰收季跌至$1.49/lb"
+          },
+          "market_prices": [
+            {
+              "store": "QFC / Kroger",
+              "price_low": 1.39,
+              "price_high": 2.99,
+              "note": "10-11月产季抄底"
+            },
+            {
+              "store": "Costco (Seattle)",
+              "price_low": 1.45,
+              "price_high": 2.25,
+              "note": "4lb盒装折合"
+            },
+            {
+              "store": "PCC Community Markets",
+              "price_low": 2.49,
+              "price_high": 3.99,
+              "note": "有机产季"
+            }
+          ],
+          "best_buy_store": "QFC / Kroger",
+          "saving_tip": "华盛顿州本地苹果 10 月上市暴跌近 48%（$2.89→$1.49/lb），秋冬最划算水果。"
+        },
+        {
+          "id": "hass_avocados",
+          "category": "水果",
+          "name_zh": "哈斯牛油果 (4个装)",
+          "name_en": "Hass Avocados 4ct Bag",
+          "unit": "$/袋",
+          "household_actual": {
+            "store": "Trader Joe's (Ballard)",
+            "price": 3.99,
+            "date": "2026-12-18",
+            "note": "均价$1/个"
+          },
+          "market_prices": [
+            {
+              "store": "Trader Joe's (Ballard)",
+              "price_low": 3.79,
+              "price_high": 4.29,
+              "note": "4个小袋"
+            },
+            {
+              "store": "PCC Community Markets",
+              "price_low": 1.99,
+              "price_high": 2.49,
+              "note": "单个有机"
+            }
+          ],
+          "best_buy_store": "Trader Joe's (Ballard)",
+          "saving_tip": "三口之家买 TJ's 4 个装，大人小孩刚好错峰吃完。"
+        },
+        {
+          "id": "organic_bananas",
+          "category": "水果",
+          "name_zh": "有机香蕉 (按根)",
+          "name_en": "Organic Bananas (Each)",
+          "unit": "$/根",
+          "household_actual": {
+            "store": "Trader Joe's (Ballard)",
+            "price": 0.29,
+            "date": "2026-12-18",
+            "note": "精准买5-7根"
+          },
+          "market_prices": [
+            {
+              "store": "Trader Joe's (Ballard)",
+              "price_low": 0.25,
+              "price_high": 0.29,
+              "note": "按根卖"
+            },
+            {
+              "store": "QFC / Kroger",
+              "price_low": 0.79,
+              "price_high": 0.89,
+              "note": "$/lb整把"
+            }
+          ],
+          "best_buy_store": "Trader Joe's (Ballard)",
+          "saving_tip": "按根精准采购，彻底杜绝放黑浪费。"
+        },
+        {
+          "id": "organic_blueberries",
+          "category": "水果",
+          "name_zh": "有机蓝莓 (18oz)",
+          "name_en": "Organic Blueberries 18oz",
+          "unit": "$/盒",
+          "household_actual": {
+            "store": "Costco (Seattle)",
+            "price": 5.99,
+            "date": "2026-11-08",
+            "note": "早餐酸奶绝配"
+          },
+          "market_prices": [
+            {
+              "store": "Costco (Seattle)",
+              "price_low": 4.99,
+              "price_high": 6.49,
+              "note": "18oz大盒"
+            },
+            {
+              "store": "PCC Community Markets",
+              "price_low": 4.49,
+              "price_high": 5.49,
+              "note": "6oz小盒"
+            }
+          ],
+          "best_buy_store": "Costco (Seattle)",
+          "saving_tip": "单盎司比精品有机超市便宜近一半。"
+        },
+        {
+          "id": "organic_eggs_24",
+          "category": "蛋奶豆与咖啡",
+          "name_zh": "有机散养鸡蛋 (24枚)",
+          "name_en": "Kirkland Organic Pasture Eggs 24ct",
+          "unit": "$/盒",
+          "household_actual": {
+            "store": "Costco (Seattle)",
+            "price": 8.99,
+            "date": "2026-12-19",
+            "note": "6个月0波动铁稳"
+          },
+          "market_prices": [
+            {
+              "store": "Costco (Seattle)",
+              "price_low": 8.99,
+              "price_high": 8.99,
+              "note": "$4.50/打"
+            },
+            {
+              "store": "Trader Joe's (Ballard)",
+              "price_low": 4.99,
+              "price_high": 5.49,
+              "note": "12枚"
+            },
+            {
+              "store": "PCC Community Markets",
+              "price_low": 6.99,
+              "price_high": 7.99,
+              "note": "12枚"
+            }
+          ],
+          "best_buy_store": "Costco (Seattle)",
+          "saving_tip": "10 月从 PCC/QFC 切换到 Costco 后，单打鸡蛋直降 $2.50+。"
+        },
+        {
+          "id": "organic_tofu",
+          "category": "蛋奶豆与咖啡",
+          "name_zh": "超嫩有机豆腐",
+          "name_en": "Organic Silken Soft Tofu",
+          "unit": "$/盒",
+          "household_actual": {
+            "store": "Uwajimaya (Seattle)",
+            "price": 1.69,
+            "date": "2026-12-21",
+            "note": "常年稳在$1.59-$1.79"
+          },
+          "market_prices": [
+            {
+              "store": "Uwajimaya (Seattle)",
+              "price_low": 1.49,
+              "price_high": 1.79,
+              "note": "极稳低价"
+            },
+            {
+              "store": "PCC Community Markets",
+              "price_low": 2.79,
+              "price_high": 3.19,
+              "note": "盒装"
+            }
+          ],
+          "best_buy_store": "Uwajimaya (Seattle)",
+          "saving_tip": "每次去 Uwajimaya 顺手带 2–3 盒，做味噌汤或麻婆豆腐极划算。"
+        },
+        {
+          "id": "greek_yogurt",
+          "category": "蛋奶豆与咖啡",
+          "name_zh": "希腊高蛋白原味酸奶 (32oz)",
+          "name_en": "Organic Plain Greek Yogurt 32oz",
+          "unit": "$/桶",
+          "household_actual": {
+            "store": "Trader Joe's (Ballard)",
+            "price": 5.49,
+            "date": "2026-12-18",
+            "note": "大桶装高性价比"
+          },
+          "market_prices": [
+            {
+              "store": "Trader Joe's (Ballard)",
+              "price_low": 5.49,
+              "price_high": 5.79,
+              "note": "32oz"
+            },
+            {
+              "store": "QFC / Kroger",
+              "price_low": 5.99,
+              "price_high": 6.99,
+              "note": "32oz"
+            }
+          ],
+          "best_buy_store": "Trader Joe's (Ballard)",
+          "saving_tip": "大桶装配蓝莓和燕麦，比单杯精品酸奶省 50% 以上。"
+        },
+        {
+          "id": "seattle_coffee_beans",
+          "category": "蛋奶豆与咖啡",
+          "name_zh": "西雅图手冲中烘咖啡豆 (2lb)",
+          "name_en": "Pacific NW Medium Roast Whole Beans 2lb",
+          "unit": "$/袋",
+          "household_actual": {
+            "store": "Costco (Seattle)",
+            "price": 16.99,
+            "date": "2026-12-05",
+            "note": "居家手冲<$0.40/杯"
+          },
+          "market_prices": [
+            {
+              "store": "Costco (Seattle)",
+              "price_low": 15.99,
+              "price_high": 17.99,
+              "note": "2lb大袋"
+            },
+            {
+              "store": "PCC Community Markets",
+              "price_low": 14.99,
+              "price_high": 16.99,
+              "note": "12oz精品豆"
+            }
+          ],
+          "best_buy_store": "Costco (Seattle)",
+          "saving_tip": "工作日居家手冲替代咖啡店拿铁，每月轻松省 $80+。"
+        },
+        {
+          "id": "organic_milk",
+          "category": "蛋奶豆与咖啡",
+          "name_zh": "有机全脂鲜奶 (半加仑)",
+          "name_en": "Organic Whole Milk Half Gallon",
+          "unit": "$/盒",
+          "household_actual": {
+            "store": "Trader Joe's (Ballard)",
+            "price": 4.29,
+            "date": "2026-12-18",
+            "note": "份量刚好不过期"
+          },
+          "market_prices": [
+            {
+              "store": "Trader Joe's (Ballard)",
+              "price_low": 4.29,
+              "price_high": 4.49,
+              "note": "半加仑"
+            },
+            {
+              "store": "PCC Community Markets",
+              "price_low": 5.49,
+              "price_high": 5.99,
+              "note": "本地牧场"
+            }
+          ],
+          "best_buy_store": "Trader Joe's (Ballard)",
+          "saving_tip": "三口之家买单盒半加仑最新鲜。"
+        },
+        {
+          "id": "calrose_rice",
+          "category": "饮品与主食",
+          "name_zh": "优质珍珠米 (15lb)",
+          "name_en": "Nishiki / Tamanishiki Rice 15lb",
+          "unit": "$/袋",
+          "household_actual": {
+            "store": "Uwajimaya (Seattle)",
+            "price": 21.99,
+            "date": "2026-10-18",
+            "note": "约够吃3个月"
+          },
+          "market_prices": [
+            {
+              "store": "Uwajimaya (Seattle)",
+              "price_low": 20.99,
+              "price_high": 22.99,
+              "note": "15lb"
+            },
+            {
+              "store": "QFC / Kroger",
+              "price_low": 11.99,
+              "price_high": 13.49,
+              "note": "5lb小袋"
+            }
+          ],
+          "best_buy_store": "Uwajimaya (Seattle)",
+          "saving_tip": "15lb 装每磅便宜 40%，约每季度补 1 袋。"
+        },
+        {
+          "id": "sparkling_water",
+          "category": "饮品与主食",
+          "name_zh": "无糖风味气泡水 (24罐)",
+          "name_en": "Sparkling Water Variety 24-Pack",
+          "unit": "$/箱",
+          "household_actual": {
+            "store": "Costco (Seattle)",
+            "price": 10.99,
+            "date": "2026-12-05",
+            "note": "$0.46/罐"
+          },
+          "market_prices": [
+            {
+              "store": "Costco (Seattle)",
+              "price_low": 9.99,
+              "price_high": 11.49,
+              "note": "24罐"
+            },
+            {
+              "store": "Trader Joe's (Ballard)",
+              "price_low": 3.99,
+              "price_high": 4.29,
+              "note": "8罐"
+            }
+          ],
+          "best_buy_store": "Costco (Seattle)",
+          "saving_tip": "居家佐餐饮品平替，单罐不到 5 毛钱。"
+        },
+        {
+          "id": "sourdough_bread",
+          "category": "饮品与主食",
+          "name_zh": "手工酸种面包",
+          "name_en": "Artisan Sourdough Loaf",
+          "unit": "$/条",
+          "household_actual": {
+            "store": "Trader Joe's (Ballard)",
+            "price": 3.79,
+            "date": "2026-12-18",
+            "note": "早餐主力碳水"
+          },
+          "market_prices": [
+            {
+              "store": "Trader Joe's (Ballard)",
+              "price_low": 3.49,
+              "price_high": 3.99,
+              "note": "常态低价"
+            },
+            {
+              "store": "PCC Community Markets",
+              "price_low": 6.49,
+              "price_high": 7.49,
+              "note": "本地烘焙坊"
+            }
+          ],
+          "best_buy_store": "Trader Joe's (Ballard)",
+          "saving_tip": "切片冷冻随吃随烤，比精品烘焙省一半。"
+        }
+      ]
+    }
+  ]
+}

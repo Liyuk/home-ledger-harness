@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://liyuk.github.io/home-ledger-harness/schemas/household_config.schema.json",
+  "title": "Household Configuration",
+  "description": "Household metadata, payers, store normalization aliases, membership notes, and categorization taxonomy.",
+  "type": "object",
+  "required": [
+    "household_name",
+    "region",
+    "currency",
+    "durable_big_item_threshold_usd",
+    "payers",
+    "data_sources",
+    "category_taxonomy",
+    "store_normalization_aliases"
+  ],
+  "properties": {
+    "household_name": { "type": "string" },
+    "site_title": { "type": "string" },
+    "region": { "type": "string" },
+    "currency": { "type": "string", "default": "USD" },
+    "is_demo": { "type": "boolean" },
+    "durable_big_item_threshold_usd": { "type": "number", "minimum": 0 },
+    "payers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "label"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "icon": { "type": "string" },
+          "badge_class": { "type": "string" },
+          "role_note": { "type": "string" }
+        }
+      }
+    },
+    "data_sources": {
+      "type": "object",
+      "required": ["import_credit_card_statements"],
+      "properties": {
+        "import_credit_card_statements": { "type": "boolean", "const": false },
+        "primary_inputs": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "household_principles": {
+      "type": "object",
+      "properties": {
+        "food_waste_rate": { "type": "string" },
+        "chase_weekly_deals": { "type": "boolean" },
+        "buying_strategy": { "type": "string" }
+      }
+    },
+    "category_taxonomy": {
+      "type": "object",
+      "required": ["base_cost_categories"],
+      "properties": {
+        "base_cost_categories": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        }
+      }
+    },
+    "store_normalization_aliases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["canonical"],
+        "properties": {
+          "canonical": { "type": "string" },
+          "match": { "type": "string" },
+          "all_tokens": { "type": "array", "items": { "type": "string" } },
+          "any_tokens": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "store_memberships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["store", "status", "fee_badge", "fee_badge_cls", "tip"],
+        "properties": {
+          "store": { "type": "string" },
+          "status": { "type": "string" },
+          "fee_badge": { "type": "string" },
+          "fee_badge_cls": { "type": "string" },
+          "tip": { "type": "string" }
+        }
+      }
+    },
+    "evening_clearance_store_keyword": {
+      "type": "string",
+      "description": "Optional store name keyword highlighted in multi-store route timelines"
+    }
+  }
+}

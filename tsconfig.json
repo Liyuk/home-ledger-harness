@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "target": "ES2020",
+    "module": "None",
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "outDir": "app/web/compiled",
+    "rootDir": "app/web/src",
+    "noUnusedLocals": true,
+    "noImplicitAny": true,
+    "skipLibCheck": true
+  },
+  "include": ["app/web/src/**/*.ts"]
+}

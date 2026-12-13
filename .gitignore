@@ -1,0 +1,19 @@
+# Personal data & local outputs (NEVER commit real household records!)
+data/
+inbox/
+outputs/
+.env
+.env.*
+
+# OS & Python artifacts
+.DS_Store
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Node / TypeScript build artifacts
+node_modules/
+app/web/compiled/

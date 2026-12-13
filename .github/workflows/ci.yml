@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install TypeScript devDependency
+        run: npm ci
+
+      - name: Strict TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Compile frontend TypeScript
+        run: npm run build:web
+
+      - name: Run $0.00 deterministic reconciliation on demo_data
+        run: python3 app/scripts/core.py --demo
+
+      - name: Build standalone demo dashboard
+        run: python3 app/scripts/build_site.py --demo
+
+      - name: Verify inline script syntax with node --check
+        run: |
+          node -e '
+            const fs = require("fs");
+            const html = fs.readFileSync("docs/index.html", "utf8");
+            const m = html.match(/<script>([\s\S]*?)<\/script>/);
+            if (!m) throw new Error("No inline <script> found in docs/index.html");
+            fs.writeFileSync("/tmp/dashboard_inline.js", m[1], "utf8");
+          '
+          node --check /tmp/dashboard_inline.js

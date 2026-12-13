@@ -1,0 +1,22 @@
+{
+  "updated_at": "2026-12-31",
+  "items": [
+    {
+      "id": "emergency_hysa_reserve",
+      "title": "家庭应急与旅行高息储蓄池（Emergency HYSA Reserve · 独立目标）",
+      "name": "High-Yield Savings Reserve (4.25% APY · 6-Month Emergency & Travel Buffer)",
+      "owner": "Jordan & Taylor",
+      "currency_code": "USD",
+      "currency_symbol": "$",
+      "include_in_local_cashflow": false,
+      "monthly_income_label": "每月自动定额转入",
+      "monthly_income": 800,
+      "monthly_expense_label": "常态月度支取",
+      "monthly_expense": 0,
+      "net_monthly_cashflow": 800,
+      "loan_mechanism_note": "纯合成演示示例：发薪日自动划转 $800 至高息储蓄池，与日常消费账本物理隔离（include_in_local_cashflow: false），避免将内部储蓄误计为消费。",
+      "key_milestone_note": "目标储备 $24,000（约 6 个月家庭基础开销）；10 月优化账单后每月额外多留存 ~$450，预计提前 5 个月达标。",
+      "strategy": "应急金达标后将超出部分自动转入低费率宽基指数基金定投，保持资产与日常流水清晰分离。"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://liyuk.github.io/home-ledger-harness/schemas/base_costs.schema.json",
+  "title": "Household Base Costs",
+  "description": "Time-aware fixed monthly outflows and mid/long-term prepaid amortized bills for the 3-Step Cost Ladder & What-If Simulator.",
+  "type": "object",
+  "required": ["updated_at", "currency", "items", "variable_living_monthly_estimate", "summary"],
+  "properties": {
+    "updated_at": { "type": "string" },
+    "currency": { "type": "string", "default": "USD" },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "category",
+          "monthly_amount",
+          "billing_cadence",
+          "horizon",
+          "billed_amount",
+          "payer",
+          "effective_from",
+          "effective_to",
+          "renewal_or_review_date",
+          "removable_for_whatif",
+          "notes"
+        ],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+          "name": { "type": "string" },
+          "name_zh": { "type": "string" },
+          "name_en": { "type": "string" },
+          "category": { "type": "string" },
+          "category_zh": { "type": "string" },
+          "vendor": { "type": "string" },
+          "monthly_amount": { "type": ["number", "null"] },
+          "billing_cadence": {
+            "type": "string",
+            "enum": ["monthly", "semi_annual", "annual", "variable_tbd"]
+          },
+          "horizon": {
+            "type": "string",
+            "enum": ["monthly", "mid_long_term", "variable_tbd"]
+          },
+          "billed_amount": { "type": ["number", "null"] },
+          "payer": { "type": "string" },
+          "effective_from": { "type": "string", "pattern": "^\\d{4}-\\d{2}$" },
+          "effective_to": { "type": ["string", "null"] },
+          "monthly_actuals_override": {
+            "type": "object",
+            "additionalProperties": { "type": "number" }
+          },
+          "renewal_or_review_date": { "type": "string" },
+          "removable_for_whatif": { "type": "boolean" },
+          "is_estimate": { "type": "boolean" },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "variable_living_monthly_estimate": {
+      "type": "object",
+      "required": [
+        "grocery_monthly_usd",
+        "household_pet_monthly_usd",
+        "dining_monthly_usd",
+        "total_variable_regular_monthly_usd"
+      ],
+      "properties": {
+        "grocery_monthly_usd": { "type": "number" },
+        "household_pet_monthly_usd": { "type": "number" },
+        "dining_monthly_usd": { "type": "number" },
+        "total_variable_regular_monthly_usd": { "type": "number" },
+        "excluded_one_off_durables_usd": { "type": "number" },
+        "excluded_road_trip_usd": { "type": "number" }
+      }
+    },
+    "treat_fund": {
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "weekly_usd": { "type": "number" },
+        "monthly_usd": { "type": "number" },
+        "annual_usd": { "type": "number" },
+        "receipt_sample_note": { "type": "string" },
+        "consensus_note": { "type": "string" }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["as_of_month", "monthly_cash_outflow", "total_base_amortized"],
+      "properties": {
+        "as_of_month": { "type": "string", "pattern": "^\\d{4}-\\d{2}$" },
+        "monthly_cash_outflow": {
+          "type": "object",
+          "required": ["monthly_usd"],
+          "properties": {
+            "monthly_usd": { "type": "number" },
+            "annual_usd": { "type": "number" }
+          }
+        },
+        "total_base_amortized": {
+          "type": "object",
+          "required": ["monthly_usd"],
+          "properties": {
+            "monthly_usd": { "type": "number" },
+            "annual_usd": { "type": "number" }
+          }
+        }
+      }
+    }
+  }
+}
