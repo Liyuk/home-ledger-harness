@@ -132,7 +132,8 @@
 [data-theme="glass-light"] .tab-btn:hover { color: #0f172a; background: rgba(255, 255, 255, 0.6); }
 [data-theme="glass-light"] .tab-btn.active { color: #1d4ed8; background: rgba(255, 255, 255, 0.78); }
 [data-theme="glass-light"] .scope-toggle,
-[data-theme="glass-light"] .header-select {
+[data-theme="glass-light"] .header-select,
+[data-theme="glass-light"] .header-action-btn {
   background-color: rgba(255, 255, 255, 0.62);
   border-color: rgba(148, 163, 184, 0.35);
   color: #0f172a;
@@ -369,7 +370,8 @@
 [data-theme="ft-ledger"] .tab-btn:hover { color: #1f1916; background: rgba(153, 15, 61, 0.06); }
 [data-theme="ft-ledger"] .tab-btn.active { color: #990f3d; background: rgba(153, 15, 61, 0.08); }
 [data-theme="ft-ledger"] .scope-toggle,
-[data-theme="ft-ledger"] .header-select {
+[data-theme="ft-ledger"] .header-select,
+[data-theme="ft-ledger"] .header-action-btn {
   background-color: #fff9f4;
   border: 1px solid #b8a696;
   color: #1f1916;
@@ -613,4 +615,29 @@ h1, h2, h3 { font-family: var(--font-heading); }
 }
 [data-layout="editorial"] .badge {
   border-radius: 4px;
+}
+
+/* Mobile theme & iOS glass performance polish */
+@media (max-width: 720px) {
+  body {
+    background-attachment: scroll;
+  }
+  [data-theme="glass-light"],
+  [data-theme="glass-dark"] {
+    --surface-blur: blur(10px) saturate(125%);
+  }
+  [data-layout="bento"] header {
+    margin: 8px 10px 0;
+    padding: 12px 14px 0;
+    border-radius: 16px;
+  }
+  [data-layout="bento"] .kpi-value {
+    font-size: 20px;
+  }
+  [data-layout="bento"] .kpi-card {
+    padding: 13px 13px;
+  }
+  [data-layout="bento"] .card {
+    padding: 15px 14px;
+  }
 }

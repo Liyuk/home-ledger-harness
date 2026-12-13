@@ -41,6 +41,7 @@ def _ensure_compiled_web() -> None:
     expected_outputs = [
         COMPILED_DIR / "themes.js",
         COMPILED_DIR / "components.js",
+        COMPILED_DIR / "share.js",
     ] + [COMPILED_TABS_DIR / name for name in TAB_JS_ORDER]
     needs_compile = any(not p.exists() for p in expected_outputs)
 
@@ -94,6 +95,7 @@ def build_site(
     themes_css = _read_text(WEB_DIR / "themes.css")
     themes_js = _read_text(COMPILED_DIR / "themes.js")
     components_js = _read_text(COMPILED_DIR / "components.js")
+    share_js = _read_text(COMPILED_DIR / "share.js")
     tabs_js = "\n\n".join(_read_text(COMPILED_TABS_DIR / name) for name in TAB_JS_ORDER)
 
     receipt_count = report["receipt_count"]
@@ -146,7 +148,7 @@ def build_site(
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>{site_title} · {date_range_str}</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 <style>
@@ -168,6 +170,7 @@ def build_site(
         <select id="themeSelect" class="header-select" aria-label="切换皮肤"></select>
         <select id="layoutSelect" class="header-select" aria-label="切换布局"></select>
       </div>
+      <button type="button" class="header-action-btn" id="openShareCenterBtn" title="打开分享中心，本地生成高清账单卡片">📤 分享中心</button>
       <div class="hot-reload-pill" id="hotReloadPill" title="检测到 HTTP 预览模式，每 2.5 秒自动检查更新并保持当前标签页">🔄 自动热更新已开启</div>
       <div class="scope-toggle">
         <label>
@@ -529,6 +532,54 @@ def build_site(
   </section>
 </main>
 
+<div class="share-modal-backdrop" id="shareCenterModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="分享中心">
+  <div class="share-modal">
+    <div class="share-modal-header">
+      <h2>📤 分享中心（5 类高清账单卡片 · 本地生成）</h2>
+      <button type="button" class="share-close-btn" id="closeShareCenterBtn" aria-label="关闭分享中心">×</button>
+    </div>
+    <div class="share-modal-body">
+      <div class="share-controls">
+        <div>
+          <span class="share-field-label">1. 选择卡片类型</span>
+          <div class="share-card-grid" id="shareCardTypeGrid"></div>
+        </div>
+        <div>
+          <label class="share-field-label" for="shareMonthSelect">2. 数据周期</label>
+          <select id="shareMonthSelect" class="share-select"></select>
+        </div>
+        <div>
+          <label class="share-field-label" for="shareSkinSelect">3. 卡片皮肤（默认继承当前主题）</label>
+          <select id="shareSkinSelect" class="share-select"></select>
+        </div>
+        <div>
+          <span class="share-field-label">4. 画幅比例</span>
+          <div class="share-ratio-row">
+            <button type="button" class="share-ratio-btn active" data-ratio="3:4">📱 3:4 竖图（小红书）</button>
+            <button type="button" class="share-ratio-btn" data-ratio="16:9">🖥️ 16:9 横图（博客）</button>
+          </div>
+        </div>
+        <div>
+          <span class="share-field-label">5. 隐私保护</span>
+          <div class="share-toggle-row">
+            <label><input type="checkbox" id="shareMaskPrivacy" checked /> 脱敏模式（隐藏城市/店名/支付人）</label>
+            <label><input type="checkbox" id="sharePercentOnly" /> 仅显示百分比（隐藏真实金额）</label>
+          </div>
+        </div>
+        <div class="share-actions">
+          <button type="button" class="share-btn-primary" id="shareDownloadBtn">⬇️ 下载高清 PNG</button>
+          <button type="button" class="share-btn-secondary" id="shareCopyBtn">📋 复制图片</button>
+        </div>
+        <div class="share-toast" id="shareToast"></div>
+      </div>
+      <div class="share-preview-stage">
+        <canvas id="sharePreviewCanvas"></canvas>
+        <div class="share-preview-note">2× Retina 高清渲染 · 全程在浏览器本地合成，不上传任何数据</div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <footer>
   Home Ledger Harness · Local-First AI-Native Household Ledger · 数据源自 <code>{data_label}receipts/*.json</code>（{receipt_count} 张小票 / {item_count} 条明细）、<code>{data_label}base_costs.json</code> 与 <code>{data_label}whitelist_prices.json</code>
 </footer>
@@ -547,17 +598,21 @@ const IS_DEMO_MODE = {_safe_json_for_script(is_demo)};
 
 {tabs_js}
 
+{share_js}
+
 initThemeControls();
 initTabNavigation();
 initHttpHotReload();
 initOverviewControls();
 initExplorerControls();
 initCashflowControls();
+initShareCenter();
 
 registerThemeRerenderHook(() => {{
   renderOverview();
   renderRadar();
   renderCashflow();
+  refreshSharePreviewIfOpen();
 }});
 
 renderOverview();
@@ -567,6 +622,7 @@ renderRestock();
 renderOptimizer();
 renderExplorer();
 renderCashflow();
+initMobileTableEnhancer();
 </script>
 </body>
 </html>

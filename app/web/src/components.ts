@@ -387,3 +387,68 @@ function initHttpHotReload(): void {
   checkForUpdate();
   setInterval(checkForUpdate, 2500);
 }
+
+// Mobile Table Enhancer: turns wide record tables into clean key-value cards on narrow screens,
+// and marks matrix/reconciliation tables for sticky-first-column horizontal scrolling.
+const MOBILE_HIDE_LABELS = new Set(['小票原文', '#']);
+
+function enhanceMobileTables(): void {
+  const mainEl = document.querySelector('main');
+  if (!mainEl) return;
+
+  mainEl.querySelectorAll<HTMLTableElement>('table').forEach(table => {
+    if (table.closest('.rcp-detail')) {
+      table.classList.add('mobile-sub-table');
+      return;
+    }
+
+    if (
+      table.classList.contains('reconcile-table') ||
+      Boolean(table.closest('#storeCatMatrix')) ||
+      Boolean(table.closest('#monthlyActualsCard'))
+    ) {
+      table.classList.add('mobile-matrix-table');
+      return;
+    }
+
+    const headerCells = Array.from(table.querySelectorAll<HTMLTableCellElement>('thead th'));
+    if (headerCells.length < 4) return;
+
+    const labels = headerCells.map(th => (th.textContent || '').replace(/\s+/g, ' ').trim());
+    table.classList.add('mobile-card-table');
+
+    table.querySelectorAll<HTMLTableRowElement>('tbody > tr').forEach(tr => {
+      if (tr.classList.contains('rcp-detail')) return;
+      const cells = Array.from(tr.children).filter(
+        el => el.tagName === 'TD' || el.tagName === 'TH'
+      ) as HTMLTableCellElement[];
+      if (cells.length === 1 && cells[0].colSpan > 1) return;
+
+      cells.forEach((cell, idx) => {
+        const label = labels[idx] || '';
+        if (label && cell.dataset.label !== label) {
+          cell.dataset.label = label;
+        }
+        if (MOBILE_HIDE_LABELS.has(label)) {
+          cell.classList.add('mobile-hide-col');
+        }
+      });
+    });
+  });
+}
+
+function initMobileTableEnhancer(): void {
+  enhanceMobileTables();
+  const mainEl = document.querySelector('main');
+  if (!mainEl || typeof MutationObserver === 'undefined') return;
+
+  let timer: number | null = null;
+  const observer = new MutationObserver(() => {
+    if (timer !== null) window.clearTimeout(timer);
+    timer = window.setTimeout(() => {
+      timer = null;
+      enhanceMobileTables();
+    }, 60);
+  });
+  observer.observe(mainEl, { childList: true, subtree: true });
+}

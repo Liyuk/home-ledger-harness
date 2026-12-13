@@ -372,6 +372,18 @@ interface ThemeDefinition {
   chartColors: ThemeChartColors;
 }
 
+type ShareCardType = 'overview' | 'grocery' | 'trip' | 'fixed' | 'dining';
+type ShareAspectRatio = '3:4' | '16:9';
+
+interface ShareCenterState {
+  cardType: ShareCardType;
+  month: string;
+  ratio: ShareAspectRatio;
+  skinId: string;
+  maskPrivacy: boolean;
+  percentOnly: boolean;
+}
+
 // Globals injected by app/scripts/build_site.py & Chart.js CDN
 declare const RAW_RECEIPTS: Receipt[];
 declare const PRICE_DB: WhitelistPricesData;

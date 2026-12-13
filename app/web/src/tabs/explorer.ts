@@ -152,7 +152,7 @@ function renderExplorer(): void {
                     <div style="font-size:12.5px; color:var(--muted); margin-bottom:8px;">
                       地点：${r.store_address_or_city || '—'} ｜ 支付：${r.payment_method || '—'} ｜ 备注：${r.notes || '—'}
                     </div>
-                    <table style="background:#fff;">
+                    <table style="background:var(--surface);">
                       <thead><tr><th>品类</th><th>中文商品名</th><th>小票原文</th><th class="num">重量/数量</th><th class="num">实付</th><th class="num">折扣</th></tr></thead>
                       <tbody>
                         ${r.items.map(it => `
