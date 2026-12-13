@@ -112,8 +112,12 @@ If the user already has `serve.sh` running in their browser, the dashboard will 
 
 ## 5. Reverse Flyer Filtering Workflow
 
-When the user uploads a grocery store weekly flyer, circular screenshot, or promo email:
+Supports **3 flyer input channels** (prefer online search first so the user never has to photograph paper circulars):
+1. **Proactive Web Fetch (Default Zero-Effort)**: Search online weekly ads for the stores listed in `data/whitelist_prices.json` (e.g., Flipp, Costco Monthly Savings / Coupon Book, or local store weekly circular pages), normalize deals to `Store | Item | Price | Unit | Promo Note`, and pipe directly into `python3 app/scripts/filter_flyer.py --stdin` (or `--data-dir <dir> --stdin`).
+2. **User-Uploaded Photo / Screenshot**: Paper circular or app screenshot dropped into `inbox/` or chat.
+3. **Promo Email / Text Paste**: Marketing email text pasted directly into chat.
 
+Steps:
 1. **Load `data/whitelist_prices.json`** first.
 2. **Filter out 95% of flyer noise**: Ignore any promoted item NOT in the household's proven whitelist (unless the user explicitly asks to evaluate a new item).
 3. **Compute true post-tax / CRV / per-lb unit price** for every matched whitelist SKU.

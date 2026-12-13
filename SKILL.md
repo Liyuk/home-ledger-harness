@@ -10,7 +10,7 @@ Read [`AGENTS.md`](./AGENTS.md) for the complete architecture, philosophy, and e
 ## When to Trigger
 - The user wants to set up a local household budget / expense tracker without bank sync.
 - The user drops receipt photos or order screenshots into `inbox/` (or chat) for line-item ingestion.
-- The user shares a grocery flyer / promo email and wants Reverse Flyer Filtering against `whitelist_prices.json`.
+- The user asks to check online weekly grocery ads (or drops a flyer / promo email) and wants Reverse Flyer Filtering against `whitelist_prices.json` via `app/scripts/filter_flyer.py --stdin`.
 - The user wants to update fixed monthly/annual bills (`base_costs.json`), simulate What-If savings, or inspect `$/lb` grocery price trends.
 
 ## Required Workflow

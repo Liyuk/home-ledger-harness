@@ -4,14 +4,15 @@
 from __future__ import annotations
 
 import argparse
+import sys
 from pathlib import Path
 
 from core import load_whitelist_prices, resolve_data_dir
 
 
-def parse_flyer_lines(flyer_path: Path) -> list[dict[str, object]]:
+def parse_flyer_text(raw_text: str) -> list[dict[str, object]]:
     items: list[dict[str, object]] = []
-    for raw_line in flyer_path.read_text(encoding="utf-8").splitlines():
+    for raw_line in raw_text.splitlines():
         line = raw_line.strip()
         if not line or line.startswith("#"):
             continue
@@ -81,18 +82,21 @@ def main() -> None:
     )
     parser.add_argument("--demo", action="store_true", help="Run against demo_data/whitelist_prices.json & sample_weekly_flyer.txt")
     parser.add_argument("--data-dir", type=Path, default=None, help="Path to custom data directory")
-    parser.add_argument("--flyer", type=Path, default=None, help="Path to flyer text file (Store | Item | Price | Unit | Promo)")
+    parser.add_argument("--flyer", type=str, default=None, help="Path to flyer text file (or '-' for stdin)")
+    parser.add_argument("--stdin", action="store_true", help="Read flyer lines directly from stdin (ideal for web-fetched deals)")
     args = parser.parse_args()
 
     resolved_data_dir, is_demo = resolve_data_dir(demo=args.demo, data_dir=args.data_dir)
     whitelist_db = load_whitelist_prices(data_dir=resolved_data_dir)
     skus = whitelist_db.get("skus", [])
 
-    flyer_path = args.flyer or (resolved_data_dir / "sample_weekly_flyer.txt")
-    if not flyer_path.exists():
-        raise FileNotFoundError(f"Flyer file not found: {flyer_path}")
-
-    flyer_items = parse_flyer_lines(flyer_path)
+    if args.stdin or args.flyer == "-":
+        flyer_items = parse_flyer_text(sys.stdin.read())
+    else:
+        flyer_path = Path(args.flyer) if args.flyer else (resolved_data_dir / "sample_weekly_flyer.txt")
+        if not flyer_path.exists():
+            raise FileNotFoundError(f"Flyer file not found: {flyer_path}")
+        flyer_items = parse_flyer_text(flyer_path.read_text(encoding="utf-8"))
     hits = []
     filtered_noise = 0
 

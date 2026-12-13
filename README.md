@@ -87,7 +87,7 @@ Bank statements cannot track grocery inflation. Receipt line items can:
 ### 3. 🎯 Proven Whitelist, Dining/Travel Monitor & Dual-Mode Ingestion
 - **10-Pillar Life-Service Taxonomy (21 Subcategories) & Dual-Mode Entry**: Ingest either receipt photos (`inbox/`) or quick verbal chat notes (`VERBAL_ENTRY`) across groceries, dining, gas, auto care, childcare/education, medical/pharmacy (`FSA/HSA`), flights/hotels/tickets, apparel, salon, pet vet, and gifts — with strict hygiene tagging (`cancelled_pair`, `special_excluded`, `duplicate_merged`).
 - **Dining & Travel/Ticket Monitor (`🥗 饮食优化`)**: Tracks restaurant visits with `÷3` / `÷2` headcount estimates and aggregates flights, hotel nights, transit, and zoo/museum/national park tickets in one place.
-- **Reverse Flyer Filtering**: Maintain `data/whitelist_prices.json` with your household's proven, repeat-buy SKUs and everyday store prices. Snap a grocery circular or paste a promo email → your AI agent filters out **95% of irrelevant noise**, calculates true post-tax / `$/lb` unit prices, and flags **Real Deals vs. Fake Sales**.
+- **Reverse Flyer Filtering**: Maintain `data/whitelist_prices.json` with your household's proven, repeat-buy SKUs and everyday store prices. Your AI agent can **fetch weekly circulars directly from the web** (Flipp, Costco Monthly Savings, local store ads — no need to photograph paper flyers) or read a dropped screenshot/email, pipe deals into `python3 app/scripts/filter_flyer.py --stdin`, filter out **95% of irrelevant noise**, and flag **Real Deals vs. Fake Sales**.
 
 ### 4. 🔒 100% Privacy-First Local Architecture
 - `data/`, `inbox/`, and `outputs/` are **gitignored by default** — your personal receipts and bills never leave your machine.
