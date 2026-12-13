@@ -23,6 +23,8 @@ interface ShareSkinStyle {
   pillText: string;
   kpiFills?: string[];
   serifHeading?: boolean;
+  dotGrid?: boolean;
+  pinstripeHeader?: boolean;
   radius: number;
   isDark: boolean;
 }
@@ -153,25 +155,107 @@ const SHARE_SKIN_STYLES: Record<string, ShareSkinStyle> = {
     radius: 14,
     isDark: true
   },
-  'muji-paper': {
-    bg: '#faf6f0',
-    bgGrad: ['#faf6f0', '#f3ece2'],
-    cardBg: '#fffdf9',
-    cardInnerBg: '#f4ede2',
-    cardBorder: '#dfd4c4',
+  'notion-doc': {
+    bg: '#f7f6f3',
+    cardBg: '#ffffff',
+    cardInnerBg: '#f7f6f3',
+    cardBorder: '#e9e9e7',
     cardBorderW: 1.5,
     cardShadowOffset: 0,
-    accent: '#c25e3e',
-    accent2: '#6b8068',
-    positive: '#5a7a5c',
-    warning: '#b07d2b',
-    purple: '#7e6a7c',
-    text: '#2c241e',
-    muted: '#7a6c5e',
-    trackBg: '#e6ddd0',
-    pillBg: '#f9ebe4',
-    pillText: '#8c3c22',
-    radius: 14,
+    accent: '#2383e2',
+    accent2: '#448361',
+    positive: '#448361',
+    warning: '#d9730d',
+    purple: '#9065b0',
+    text: '#37352f',
+    muted: '#787774',
+    trackBg: '#e9e9e7',
+    pillBg: '#e7f3f8',
+    pillText: '#0b4f7c',
+    radius: 8,
+    isDark: false
+  },
+  'morandi-clay': {
+    bg: '#f6f1eb',
+    bgGrad: ['#f6f1eb', '#efe6dc'],
+    cardBg: '#fffdf9',
+    cardInnerBg: '#f3ece3',
+    cardBorder: '#e2d4c6',
+    cardBorderW: 1.5,
+    cardShadowOffset: 0,
+    accent: '#b57272',
+    accent2: '#6b859e',
+    positive: '#6d8a78',
+    warning: '#b88b5a',
+    purple: '#8c7a91',
+    text: '#3b332d',
+    muted: '#7f7268',
+    trackBg: '#e6dbd0',
+    pillBg: '#f6eaea',
+    pillText: '#723f3f',
+    radius: 20,
+    isDark: false
+  },
+  hobonichi: {
+    bg: '#fbf8f1',
+    cardBg: '#fffef9',
+    cardInnerBg: '#f6f1e6',
+    cardBorder: '#b8afa0',
+    cardBorderW: 1.5,
+    cardShadowOffset: 0,
+    accent: '#3a6b5c',
+    accent2: '#d97757',
+    positive: '#4f8a5b',
+    warning: '#b8860b',
+    purple: '#6b5d8c',
+    text: '#2b2620',
+    muted: '#6f6559',
+    trackBg: '#e5dccb',
+    pillBg: '#fef3c7',
+    pillText: '#5c4308',
+    dotGrid: true,
+    radius: 12,
+    isDark: false
+  },
+  'eink-mono': {
+    bg: '#f6f6f3',
+    cardBg: '#ffffff',
+    cardInnerBg: '#f2f2ef',
+    cardBorder: '#1a1a1a',
+    cardBorderW: 1.5,
+    cardShadowOffset: 0,
+    accent: '#111111',
+    accent2: '#404040',
+    positive: '#262626',
+    warning: '#525252',
+    purple: '#737373',
+    text: '#111111',
+    muted: '#525252',
+    trackBg: '#e2e2df',
+    pillBg: '#e8e8e5',
+    pillText: '#111111',
+    radius: 4,
+    isDark: false
+  },
+  'retro-mac': {
+    bg: '#cccccc',
+    cardBg: '#f0f0f0',
+    cardInnerBg: '#ffffff',
+    cardBorder: '#222222',
+    cardBorderW: 2,
+    cardShadowOffset: 4,
+    accent: '#333399',
+    accent2: '#006666',
+    positive: '#226622',
+    warning: '#885500',
+    purple: '#663366',
+    text: '#111111',
+    muted: '#4d4d4d',
+    trackBg: '#d8d8d8',
+    pillBg: '#e0e0f4',
+    pillText: '#111155',
+    pinstripeHeader: true,
+    radius: 2,
     isDark: false
   },
   'ft-ledger': {
@@ -786,6 +870,17 @@ function renderShareCanvas(): HTMLCanvasElement | null {
     ctx.fillStyle = g2;
     ctx.fillRect(0, 0, W, H);
   }
+  // Subtle dot-grid paper texture for Hobonichi theme
+  if (skin.dotGrid) {
+    ctx.fillStyle = 'rgba(110, 98, 82, 0.22)';
+    for (let gx = 18; gx < W; gx += 22) {
+      for (let gy = 18; gy < H; gy += 22) {
+        ctx.beginPath();
+        ctx.arc(gx, gy, 1.15, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
 
   const pad = isWide ? 40 : 44;
   const innerW = W - pad * 2;
@@ -794,9 +889,31 @@ function renderShareCanvas(): HTMLCanvasElement | null {
   // Outer frame card
   drawCardBox(ctx, pad, pad, innerW, innerH, skin.cardBg, skin, skin.radius + 4);
 
+  // Classic Macintosh System 7 pinstripe window title bar
+  if (skin.pinstripeHeader) {
+    const barH = 26;
+    ctx.save();
+    drawRoundRect(ctx, pad + 2, pad + 2, innerW - 4, barH, 0);
+    ctx.clip();
+    for (let py = pad + 2; py < pad + 2 + barH; py += 4) {
+      ctx.fillStyle = '#ececec';
+      ctx.fillRect(pad + 2, py, innerW - 4, 2);
+      ctx.fillStyle = '#c8c8c8';
+      ctx.fillRect(pad + 2, py + 2, innerW - 4, 2);
+    }
+    ctx.restore();
+    ctx.fillStyle = '#222222';
+    ctx.fillRect(pad, pad + 2 + barH, innerW, 2);
+    ctx.fillStyle = '#f0f0f0';
+    ctx.fillRect(pad + 18, pad + 8, 14, 14);
+    ctx.strokeStyle = '#222222';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(pad + 18, pad + 8, 14, 14);
+  }
+
   const cx = pad + (isWide ? 36 : 40);
   const cw = innerW - (isWide ? 72 : 80);
-  let y = pad + (isWide ? 32 : 42);
+  let y = pad + (isWide ? 32 : 42) + (skin.pinstripeHeader ? 20 : 0);
 
   // Header badge + period pill
   ctx.font = `700 12px ${sans}`;
@@ -1191,7 +1308,7 @@ function initShareCenter(): void {
   }
 
   if (skinSelect) {
-    skinSelect.innerHTML = THEME_REGISTRY.map(t => `<option value="${t.id}">${t.label}</option>`).join('');
+    skinSelect.innerHTML = renderGroupedThemeOptionsHtml();
   }
 
   openBtn.addEventListener('click', openShareCenter);

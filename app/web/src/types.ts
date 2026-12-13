@@ -367,6 +367,7 @@ interface ThemeChartColors {
 interface ThemeDefinition {
   id: string;
   label: string;
+  group: string;
   isDark: boolean;
   defaultLayout: ThemeLayoutMode;
   chartColors: ThemeChartColors;

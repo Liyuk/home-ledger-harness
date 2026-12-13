@@ -262,54 +262,360 @@
   border-bottom: 1px solid #232a3b;
 }
 
-/* 5. Warm Paper / Muji Editorial */
-[data-theme="muji-paper"] {
-  --bg: #faf6f0;
+/* 5. Notion Minimal Doc */
+[data-theme="notion-doc"] {
+  --bg: #ffffff;
+  --bg-ambient: none;
+  --surface: #ffffff;
+  --surface-2: #f7f6f3;
+  --surface-hover: #f1f1ef;
+  --surface-inset: #f7f6f3;
+  --surface-blur: none;
+  --border: #e9e9e7;
+  --border-strong: #d3d3cf;
+  --shadow: none;
+  --header-bg: #ffffff;
+  --header-text: #37352f;
+  --header-muted: #787774;
+  --header-border: #e9e9e7;
+  --header-tab-accent: #37352f;
+  --text: #37352f;
+  --text-secondary: #504e49;
+  --muted: #787774;
+  --primary: #2383e2;
+  --primary-soft: #e7f3f8;
+  --primary-border: #c5e0ee;
+  --primary-ink: #0b4f7c;
+  --green: #448361;
+  --green-soft: #edf3ec;
+  --green-border: #c9dcc6;
+  --green-ink: #2b593f;
+  --amber: #d9730d;
+  --amber-soft: #faebdd;
+  --amber-border: #efd1b2;
+  --amber-ink: #8a4b08;
+  --red: #d44c47;
+  --red-soft: #fdebec;
+  --red-border: #f5cacd;
+  --red-ink: #8e2c28;
+  --purple: #9065b0;
+  --purple-soft: #f6f3f9;
+  --purple-border: #dfd3ea;
+  --purple-ink: #5a3d72;
+  --table-subtotal-bg: #f7f6f3;
+  --table-highlight-bg: #e7f3f8;
+  --table-highlight-ink: #0b4f7c;
+  --table-highlight-border: #c5e0ee;
+  --table-grand-bg: #f1f1ef;
+  --table-grand-border: #cfcfc9;
+  --table-active-col: #e7f3f8;
+  --table-active-col-soft: #f2f8fb;
+  --table-active-col-ink: #0b4f7c;
+}
+[data-theme="notion-doc"] header {
+  border-bottom: 1px solid #e9e9e7;
+  box-shadow: none;
+}
+[data-theme="notion-doc"] .tab-btn { color: #787774; }
+[data-theme="notion-doc"] .tab-btn:hover { color: #37352f; background: #f1f1ef; }
+[data-theme="notion-doc"] .tab-btn.active { color: #37352f; background: #f7f6f3; }
+[data-theme="notion-doc"] .scope-toggle,
+[data-theme="notion-doc"] .header-select,
+[data-theme="notion-doc"] .header-action-btn {
+  background-color: #f7f6f3;
+  border: 1px solid #e0dfdc;
+  color: #37352f;
+}
+[data-theme="notion-doc"] .hot-reload-pill {
+  background: #edf3ec;
+  border-color: #c9dcc6;
+  color: #2b593f;
+}
+[data-theme="notion-doc"] .demo-pill {
+  background: #faebdd;
+  border-color: #efd1b2;
+  color: #8a4b08;
+}
+
+/* 6. Soft Morandi Clay */
+[data-theme="morandi-clay"] {
+  --bg: #f6f1eb;
   --bg-ambient: none;
   --surface: #fffdf9;
-  --surface-2: #f2ebe0;
-  --surface-hover: #f7f1e7;
-  --surface-inset: #f5efe5;
+  --surface-2: #efe7de;
+  --surface-hover: #f4eee6;
+  --surface-inset: #f3ece3;
   --surface-blur: none;
-  --border: #e6ddd0;
-  --border-strong: #d4c7b4;
-  --shadow: 0 1px 3px rgba(44, 36, 30, 0.05), 0 4px 14px rgba(44, 36, 30, 0.03);
-  --header-bg: linear-gradient(135deg, #3c3128 0%, #5a4636 100%);
-  --header-text: #fdfaf5;
-  --header-muted: rgba(253, 250, 245, 0.78);
-  --header-tab-accent: #e09f7d;
-  --text: #2c241e;
-  --text-secondary: #4e4238;
-  --muted: #7a6c5e;
-  --primary: #c25e3e;
-  --primary-soft: #f9ebe4;
-  --primary-border: #ebc8b8;
-  --primary-ink: #7f321b;
-  --green: #5a7a5c;
-  --green-soft: #ecf2ec;
-  --green-border: #c2d4c2;
-  --green-ink: #344d35;
-  --amber: #b07d2b;
-  --amber-soft: #f9f2e1;
-  --amber-border: #e9d7ad;
-  --amber-ink: #704b12;
-  --red: #a84438;
-  --red-soft: #f8e9e6;
-  --red-border: #e6bfb8;
-  --red-ink: #6e241c;
-  --purple: #7e6a7c;
-  --purple-soft: #f1edf1;
-  --purple-border: #d4c8d3;
-  --purple-ink: #4a3a49;
-  --table-subtotal-bg: #f6f0e6;
-  --table-highlight-bg: #f9ebe4;
-  --table-highlight-ink: #7f321b;
-  --table-highlight-border: #dfae96;
-  --table-grand-bg: #efe7da;
-  --table-grand-border: #bfb09a;
-  --table-active-col: #f4e2d8;
-  --table-active-col-soft: #faf0ea;
-  --table-active-col-ink: #7f321b;
+  --border: #e5d8cb;
+  --border-strong: #d0bfb0;
+  --shadow: 0 2px 10px rgba(92, 74, 62, 0.06), 0 8px 24px rgba(92, 74, 62, 0.04);
+  --header-bg: linear-gradient(135deg, #6d5c54 0%, #8c766b 100%);
+  --header-text: #fdfaf6;
+  --header-muted: rgba(253, 250, 246, 0.8);
+  --header-tab-accent: #e8c7b8;
+  --text: #3b332d;
+  --text-secondary: #594d44;
+  --muted: #7f7268;
+  --primary: #b57272;
+  --primary-soft: #f6eaea;
+  --primary-border: #e2c5c5;
+  --primary-ink: #723f3f;
+  --green: #6d8a78;
+  --green-soft: #ebf1ed;
+  --green-border: #c5d6cb;
+  --green-ink: #3e5747;
+  --amber: #b88b5a;
+  --amber-soft: #f7efe4;
+  --amber-border: #e4cfa9;
+  --amber-ink: #74502b;
+  --red: #a85a5a;
+  --red-soft: #f5e6e6;
+  --red-border: #dfbdbd;
+  --red-ink: #6e3434;
+  --purple: #8c7a91;
+  --purple-soft: #f1edf2;
+  --purple-border: #d5cad8;
+  --purple-ink: #554659;
+  --table-subtotal-bg: #f3ece3;
+  --table-highlight-bg: #f6eaea;
+  --table-highlight-ink: #723f3f;
+  --table-highlight-border: #d9b4b4;
+  --table-grand-bg: #ece2d7;
+  --table-grand-border: #b8a391;
+  --table-active-col: #f2e0e0;
+  --table-active-col-soft: #f9efef;
+  --table-active-col-ink: #723f3f;
+}
+
+/* 7. Hobonichi Dot-Grid Bullet Journal */
+[data-theme="hobonichi"] {
+  --bg: #fbf8f1;
+  --bg-ambient: radial-gradient(rgba(120, 108, 92, 0.24) 1px, transparent 1px);
+  --surface: #fffef9;
+  --surface-2: #f2ece0;
+  --surface-hover: #f7f3e9;
+  --surface-inset: #f6f1e6;
+  --surface-blur: none;
+  --border: #d4cab8;
+  --border-strong: #b4a792;
+  --shadow: 0 1px 0 rgba(43, 38, 32, 0.08);
+  --header-bg: linear-gradient(135deg, #2d4237 0%, #3a5647 100%);
+  --header-text: #fcf9f2;
+  --header-muted: rgba(252, 249, 242, 0.8);
+  --header-tab-accent: #f6d575;
+  --text: #2b2620;
+  --text-secondary: #4a4238;
+  --muted: #6f6559;
+  --primary: #3a6b5c;
+  --primary-soft: #dcfce7;
+  --primary-border: #9ec9b3;
+  --primary-ink: #1e4235;
+  --green: #4f8a5b;
+  --green-soft: #dcfce7;
+  --green-border: #a7d7b2;
+  --green-ink: #274f30;
+  --amber: #b8860b;
+  --amber-soft: #fef3c7;
+  --amber-border: #ebd082;
+  --amber-ink: #6e4e06;
+  --red: #c2544a;
+  --red-soft: #fce7f3;
+  --red-border: #e5b8b3;
+  --red-ink: #7d2f28;
+  --purple: #6b5d8c;
+  --purple-soft: #ede9fe;
+  --purple-border: #c8bfe0;
+  --purple-ink: #43375e;
+  --table-subtotal-bg: #f4eee2;
+  --table-highlight-bg: #fef3c7;
+  --table-highlight-ink: #5c4308;
+  --table-highlight-border: #d9b85b;
+  --table-grand-bg: #ece4d4;
+  --table-grand-border: #8e806b;
+  --table-active-col: #e0f2fe;
+  --table-active-col-soft: #f0f9ff;
+  --table-active-col-ink: #1e4e6e;
+}
+[data-theme="hobonichi"] body {
+  background-size: 18px 18px;
+}
+
+/* 8. E-Ink Monochrome (ReMarkable Paper) */
+[data-theme="eink-mono"] {
+  --bg: #f6f6f3;
+  --bg-ambient: none;
+  --surface: #ffffff;
+  --surface-2: #eeeeeb;
+  --surface-hover: #f3f3f0;
+  --surface-inset: #f5f5f2;
+  --surface-blur: none;
+  --border: #1a1a1a;
+  --border-strong: #000000;
+  --shadow: none;
+  --header-bg: #ffffff;
+  --header-text: #111111;
+  --header-muted: #525252;
+  --header-border: #1a1a1a;
+  --header-tab-accent: #111111;
+  --text: #111111;
+  --text-secondary: #2e2e2e;
+  --muted: #525252;
+  --primary: #111111;
+  --primary-soft: #ebebea;
+  --primary-border: #404040;
+  --primary-ink: #111111;
+  --green: #262626;
+  --green-soft: #e6e6e4;
+  --green-border: #525252;
+  --green-ink: #111111;
+  --amber: #404040;
+  --amber-soft: #f0f0ed;
+  --amber-border: #737373;
+  --amber-ink: #111111;
+  --red: #171717;
+  --red-soft: #e5e5e2;
+  --red-border: #262626;
+  --red-ink: #111111;
+  --purple: #525252;
+  --purple-soft: #ecece9;
+  --purple-border: #737373;
+  --purple-ink: #111111;
+  --table-subtotal-bg: #efefec;
+  --table-highlight-bg: #e5e5e2;
+  --table-highlight-ink: #111111;
+  --table-highlight-border: #1a1a1a;
+  --table-grand-bg: #dfdfdc;
+  --table-grand-border: #000000;
+  --table-active-col: #e5e5e2;
+  --table-active-col-soft: #f0f0ed;
+  --table-active-col-ink: #000000;
+}
+[data-theme="eink-mono"] header {
+  border-bottom: 2px solid #1a1a1a;
+  box-shadow: none;
+}
+[data-theme="eink-mono"] .tab-btn { color: #525252; }
+[data-theme="eink-mono"] .tab-btn:hover { color: #111111; background: #eeeeeb; }
+[data-theme="eink-mono"] .tab-btn.active { color: #111111; background: #e5e5e2; }
+[data-theme="eink-mono"] .scope-toggle,
+[data-theme="eink-mono"] .header-select,
+[data-theme="eink-mono"] .header-action-btn {
+  background-color: #ffffff;
+  border: 1.25px solid #1a1a1a;
+  color: #111111;
+}
+[data-theme="eink-mono"] .hot-reload-pill,
+[data-theme="eink-mono"] .demo-pill {
+  background: #eeeeeb;
+  border-color: #1a1a1a;
+  color: #111111;
+}
+[data-theme="eink-mono"] .card,
+[data-theme="eink-mono"] .kpi-card,
+[data-theme="eink-mono"] .store-card,
+[data-theme="eink-mono"] .subtabs-wrap {
+  border-width: 1.25px;
+  box-shadow: none;
+}
+[data-theme="eink-mono"] .kpi-card::before {
+  background: #111111;
+}
+
+/* 9. Retro Classic Mac OS (Platinum System 7) */
+[data-theme="retro-mac"] {
+  --bg: #cccccc;
+  --bg-ambient: none;
+  --surface: #f0f0f0;
+  --surface-2: #dedede;
+  --surface-hover: #e6e6e6;
+  --surface-inset: #ffffff;
+  --surface-blur: none;
+  --border: #222222;
+  --border-strong: #000000;
+  --shadow: inset 1.5px 1.5px 0 #ffffff, inset -1.5px -1.5px 0 #8c8c8c, 3px 3px 0 rgba(0, 0, 0, 0.22);
+  --radius: 2px;
+  --header-bg: repeating-linear-gradient(0deg, #ececec, #ececec 2px, #cfcfcf 2px, #cfcfcf 4px);
+  --header-text: #111111;
+  --header-muted: #444444;
+  --header-border: #222222;
+  --header-tab-accent: #111111;
+  --text: #111111;
+  --text-secondary: #222222;
+  --muted: #4d4d4d;
+  --primary: #333399;
+  --primary-soft: #e0e0f4;
+  --primary-border: #222222;
+  --primary-ink: #111155;
+  --green: #226622;
+  --green-soft: #e0f0e0;
+  --green-border: #222222;
+  --green-ink: #114411;
+  --amber: #885500;
+  --amber-soft: #f7ebd2;
+  --amber-border: #222222;
+  --amber-ink: #553300;
+  --red: #990000;
+  --red-soft: #f4dfdf;
+  --red-border: #222222;
+  --red-ink: #660000;
+  --purple: #663366;
+  --purple-soft: #efe0ef;
+  --purple-border: #222222;
+  --purple-ink: #441144;
+  --table-subtotal-bg: #e2e2e2;
+  --table-highlight-bg: #d9dcf4;
+  --table-highlight-ink: #111155;
+  --table-highlight-border: #333399;
+  --table-grand-bg: #d2d2d2;
+  --table-grand-border: #111111;
+  --table-active-col: #d4d8f2;
+  --table-active-col-soft: #e8eaf8;
+  --table-active-col-ink: #111155;
+}
+[data-theme="retro-mac"] header {
+  border-bottom: 2px solid #222222;
+  box-shadow: inset 0 1px 0 #ffffff, 0 2px 0 rgba(0, 0, 0, 0.16);
+}
+[data-theme="retro-mac"] .tab-btn {
+  color: #222222;
+  background: #dedede;
+  border: 1.5px solid #222222;
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+  margin-top: 2px;
+}
+[data-theme="retro-mac"] .tab-btn:hover { background: #e8e8e8; color: #000000; }
+[data-theme="retro-mac"] .tab-btn.active {
+  background: #f0f0f0;
+  color: #000000;
+  border-bottom: 2px solid #f0f0f0;
+}
+[data-theme="retro-mac"] .scope-toggle,
+[data-theme="retro-mac"] .header-select,
+[data-theme="retro-mac"] .header-action-btn {
+  background-color: #f0f0f0;
+  border: 1.5px solid #222222;
+  border-radius: 3px;
+  color: #111111;
+  box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #999999;
+}
+[data-theme="retro-mac"] .hot-reload-pill,
+[data-theme="retro-mac"] .demo-pill {
+  background: #f0f0f0;
+  border: 1.5px solid #222222;
+  border-radius: 3px;
+  color: #111111;
+}
+[data-theme="retro-mac"] .card,
+[data-theme="retro-mac"] .kpi-card,
+[data-theme="retro-mac"] .store-card,
+[data-theme="retro-mac"] .subtabs-wrap {
+  border: 1.5px solid #222222;
+  border-radius: 2px;
+  box-shadow: inset 1.5px 1.5px 0 #ffffff, inset -1.5px -1.5px 0 #8c8c8c, 3px 3px 0 rgba(0, 0, 0, 0.22);
+}
+[data-theme="retro-mac"] .kpi-card::before {
+  display: none;
 }
 
 /* 6. Financial Times Retro Ledger */
